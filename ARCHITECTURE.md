@@ -1,0 +1,194 @@
+# Arquitetura — Landing Page Energia Solar (Parallax 2D)
+
+> Projeto de portfólio. Marca fictícia: **Lumen Solar** (troque à vontade — basta alterar `src/content/site.ts`).
+> Idioma: PT-BR · Conteúdo fixo no código · Hospedagem: GitHub Pages.
+
+---
+
+## 1. Conceito narrativo: "Um dia de sol"
+
+O scroll da página é **um dia inteiro**. Cada seção é um momento do dia, e o céu muda de cor
+continuamente conforme o usuário desce. É o fio condutor visual e o diferencial do portfólio.
+
+| # | Cena | Momento do dia | Objetivo de negócio | Pin? |
+|---|------|----------------|---------------------|------|
+| 1 | **Hero** | Amanhecer | Promessa de valor + CTA "Simular economia" | Sim (150vh) — sol nasce |
+| 2 | **Como funciona** | Manhã | Sol → painel → inversor → casa → rede (4 passos) | Sim (300vh) — passos horizontais |
+| 3 | **Benefícios** | Meio-dia | Economia até 95%, valorização do imóvel, sustentabilidade | Não |
+| 4 | **Simulador** | Tarde | Calculadora interativa (conta de luz → economia/ano) | Não |
+| 5 | **Para quem** | Fim de tarde | Residencial · Comercial · Rural (3 cards) | Não |
+| 6 | **CTA final** | Pôr do sol → noite | "Fale com um especialista" + rodapé; casa acesa (bateria) | Sim (120vh) — estrelas surgem |
+
+---
+
+## 2. Stack
+
+| Camada | Escolha | Nota |
+|---|---|---|
+| Framework | **Astro 5** + TypeScript | Saída 100% estática (`output: 'static'`) → ideal p/ GitHub Pages |
+| Estilo | **Tailwind CSS v4** + tokens em CSS custom properties | Paleta compartilhada com os prompts de imagem |
+| Animação | **GSAP 3 + ScrollTrigger** (+ SplitText nos títulos) | Pin, scrub, timelines |
+| Scroll suave | **Lenis** | Integrado ao `gsap.ticker` (um único RAF) |
+| Parallax leve | **CSS scroll-driven animations** (`animation-timeline: view()`) | Melhoria progressiva em cenas sem pin (3, 5) |
+| Imagens | `astro:assets` (`<Image>` / `<Picture>`) | PNG fonte → AVIF/WebP + `srcset` gerados no build |
+| Simulador | **TS puro** em `<script>` do componente | Única parte com estado — ver `docs/SIMULATOR.md` |
+| Deploy | **GitHub Actions** → GitHub Pages (`withastro/action`) | |
+
+Sem 3D, sem CMS, sem backend. Contato exclusivamente via WhatsApp (`wa.me`).
+
+---
+
+## 3. Modelo de camadas
+
+`deslocamentoY = progressoDaCena × depth × intensidade` — texto sempre em `depth: 0`.
+
+```
+depth -1.0  céu            (imagem opaca ou gradiente CSS)
+depth -0.8  sol / lua
+depth -0.7  nuvens
+depth -0.6  montanhas distantes
+depth -0.3  colinas / cidade / fazenda solar (plano médio)
+depth  0.0  CONTEÚDO (títulos, cards, simulador)
+depth +0.2  casa / elemento-herói
+depth +0.5  grama / folhagem de primeiro plano (moldura)
+```
+
+### Ciclo do dia (global)
+Uma variável `--day` (0 → 1) é ligada ao progresso do scroll da página inteira e interpola o gradiente
+do céu de fundo via `@property` + `color-mix()`. As imagens de céu só existem no Hero e no CTA;
+nas cenas 2–5 o céu é **CSS puro** (menos peso, transição contínua).
+
+```
+--day: 0.00 amanhecer (#2B2D5C → #F59E6B)
+       0.25 manhã     (#7CC4F2 → #FDE7B0)
+       0.50 meio-dia  (#4FA9E8 → #CDEBFA)
+       0.75 tarde     (#F2A65A → #FBD38D)
+       1.00 noite     (#0B1A33 → #3B2A5C)
+```
+
+### Configuração de cena (dados)
+
+```ts
+// src/scenes/hero.scene.ts
+import sky from '@/assets/scenes/01-hero/sky.png';
+export const hero: SceneConfig = {
+  id: 'hero',
+  height: '150vh',
+  pin: true,
+  layers: [
+    { id: 'sky',        src: sky, depth: -1 },
+    { id: 'sun',        src: sun, depth: -0.8, effect: 'rise' },
+    { id: 'clouds',     src: clouds, depth: -0.7 },
+    { id: 'mountains',  src: mountains, depth: -0.6 },
+    { id: 'hills',      src: hills, depth: -0.3 },
+    { id: 'content',    slot: 'default', depth: 0 },
+    { id: 'house',      src: house, depth: 0.2 },
+    { id: 'foreground', src: grass, depth: 0.5, mobile: false },
+  ],
+};
+```
+
+---
+
+## 4. Motor de animação
+
+```
+MotionProvider (1x no Base.astro)
+ ├─ Lenis → gsap.ticker            (um RAF só)
+ ├─ gsap.matchMedia()
+ │    ├─ desktop  (≥1024px): parallax completo + pins
+ │    ├─ mobile   (<1024px): camadas com mobile:false removidas, pins mais curtos
+ │    └─ reduce   (prefers-reduced-motion): sem parallax, só fades; Lenis desligado
+ ├─ DayCycle: escreve --day no :root
+ └─ SceneRegistry: init lazy (IntersectionObserver) / destroy()
+```
+
+Regras: animar só `transform`/`opacity`; `will-change` só durante animação ativa;
+`ScrollTrigger.refresh()` após `document.fonts.ready` e load das imagens.
+
+---
+
+## 5. Estrutura de pastas
+
+```
+site-paralax/
+├─ .github/workflows/deploy.yml
+├─ docs/prompts/                 # prompts de IA para gerar as camadas (ver README)
+├─ public/                       # favicon, og-image.jpg
+├─ src/
+│  ├─ assets/scenes/<cena>/      # PNGs finais (transparentes) — Astro otimiza no build
+│  │   └─ _raw/                  # gerações originais da IA (antes de recortar)
+│  ├─ components/
+│  │  ├─ scene/Scene.astro, Layer.astro
+│  │  ├─ sections/Hero.astro, HowItWorks.astro, Benefits.astro,
+│  │  │           Simulator.astro, Audience.astro, FinalCta.astro
+│  │  ├─ sections/SimulatorWidget (script TS) → lógica em src/lib/simulate.ts
+│  │  └─ ui/Header.astro, Button.astro, Footer.astro
+│  ├─ content/site.ts            # todo o texto (espelha docs/CONTENT.md)
+│  ├─ content/simulator.ts       # constantes do simulador
+│  ├─ lib/assets.ts, simulate.ts # loader de camadas c/ fallback; cálculo puro
+│  ├─ motion/provider.ts, registry.ts, day-cycle.ts, types.ts
+│  │  └─ effects/parallax.ts, rise.ts, splitReveal.ts, horizontalSteps.ts
+│  ├─ scenes/*.scene.ts
+│  ├─ styles/tokens.css, global.css
+│  ├─ layouts/Base.astro
+│  └─ pages/index.astro
+└─ astro.config.mjs
+```
+
+> Imagens ficam em `src/assets` (não em `public`) para o Astro gerar AVIF/WebP e `srcset`
+> automaticamente e já resolver o `base` do GitHub Pages.
+
+---
+
+## 6. Design tokens (compartilhados com os prompts)
+
+| Token | Hex | Uso |
+|---|---|---|
+| `--ink` | `#0F172A` | Texto principal |
+| `--night` | `#0B1A33` | Céu noturno, fundos escuros |
+| `--sun` | `#FFC53D` | Cor de marca, CTAs, sol |
+| `--sun-warm` | `#F59E0B` | Hover, brilho |
+| `--dawn` | `#F59E6B` | Amanhecer/pôr do sol |
+| `--panel` | `#1E3A8A` | Painéis solares |
+| `--sky` | `#7CC4F2` | Céu diurno |
+| `--leaf` | `#2F9E6E` | Vegetação clara |
+| `--leaf-dark` | `#1C5D47` | Vegetação/montanhas escuras |
+| `--sand` | `#F6EEDF` | Fundos de cards |
+
+Tipografia: **Sora** (títulos) + **Inter** (texto), via Fontsource (self-hosted).
+
+---
+
+## 7. GitHub Pages
+
+```js
+// astro.config.mjs
+export default defineConfig({
+  site: 'https://<seu-usuario>.github.io',
+  base: '/site-paralax',          // nome do repositório
+  output: 'static',
+});
+```
+- Links internos sempre com `import.meta.env.BASE_URL`.
+- Deploy: push na `main` → workflow `withastro/action` → Pages (Settings → Pages → Source: GitHub Actions).
+
+---
+
+## 8. Metas de qualidade
+
+- LCP < 2,5 s · CLS ≈ 0 · INP < 200 ms · 60 fps no scroll (notebook médio)
+- Peso total de imagens da 1ª dobra < 400 KB (AVIF)
+- Lighthouse ≥ 90 em Performance e 100 em Acessibilidade
+- Camadas decorativas `aria-hidden`, conteúdo em ordem lógica no DOM, foco visível
+
+---
+
+## 9. Roadmap
+
+1. **Assets** — gerar imagens com os prompts de `docs/prompts/`, recortar, salvar nas pastas.
+2. **Fundação** — Astro + Tailwind + tokens + Base layout + deploy no Pages (página vazia no ar).
+3. **Motor** — MotionProvider, Scene/Layer, DayCycle, efeitos base. Validar com o Hero.
+4. **Cenas 2–6** — montagem com conteúdo de `site.ts`.
+5. **Simulador** — ilha interativa.
+6. **Polimento + QA** — mobile, reduced-motion, Lighthouse, og-image.

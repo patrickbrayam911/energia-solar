@@ -1,0 +1,16 @@
+# deps / build
+node_modules/
+dist/
+.astro/
+
+# gerações brutas da IA (pesadas)
+src/assets/scenes/*/_raw/*
+!src/assets/scenes/*/_raw/.gitkeep
+
+# ambiente / editores
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
+*.log

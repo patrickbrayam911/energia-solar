@@ -1,0 +1,67 @@
+# Prompts de IA — Camadas do Parallax
+
+Cada arquivo `NN-cena.md` lista as camadas daquela cena: **nome do arquivo final**, **onde salvar**,
+**proporção** e o **prompt** (em inglês, pois os geradores respondem melhor).
+
+## Ordem recomendada
+
+1. **Gere primeiro `01-hero/sky` e `01-hero/house`.** Eles viram a **referência de estilo** para todo o resto.
+2. Em todas as gerações seguintes, anexe essas duas imagens como referência de estilo
+   (Midjourney: `--sref <url>`; ChatGPT/Gemini/Ideogram/Firefly: "use this image as style reference").
+3. Gere cena por cena, na ordem 01 → 06.
+
+## Bloco de estilo (já incluído em cada prompt)
+
+Todo prompt começa com `[STYLE]`. Substitua pelo texto abaixo **sem alterar nada**, para manter consistência:
+
+```
+[STYLE] = Flat 2D vector illustration in a layered paper-cut style, clean simple silhouettes,
+smooth soft gradients, subtle fine grain texture, no outlines, no text, no logos, minimal detail,
+modern and optimistic mood, cohesive limited color palette: deep navy #0B1A33, warm sun yellow #FFC53D,
+amber #F59E0B, peach #F59E6B, solar-panel blue #1E3A8A, sky blue #7CC4F2, leaf green #2F9E6E,
+dark green #1C5D47, warm cream #F6EEDF.
+```
+
+## Camadas isoladas (transparência)
+
+Camadas que **não** são céu precisam de fundo transparente. Duas opções:
+
+- **Se a ferramenta suporta PNG transparente** (ex.: ChatGPT/gpt-image com "transparent background"):
+  troque `[ISOLATE]` por `on a fully transparent background, PNG`.
+- **Se não suporta**: use o fundo chroma magenta e remova depois:
+  ```
+  [ISOLATE] = isolated on a solid flat pure magenta (#FF00FF) background, no shadows on the background,
+  no gradient in the background, crisp clean edges
+  ```
+  Remoção: `rembg i entrada.png saida.png` (`pip install "rembg[cli]"`), remove.bg, ou varinha mágica
+  no Photopea/GIMP selecionando o magenta. (Magenta porque a paleta tem muito verde — chroma verde estragaria a grama.)
+
+## Regras para camadas de paisagem (montanhas, colinas, grama)
+
+- O elemento deve **ocupar a largura inteira** e encostar nas bordas esquerda/direita.
+- O topo da imagem fica vazio (transparente) — o prompt diz em qual faixa vertical o elemento fica.
+- Gere **mais largo que a tela** (21:9 ou 3:1). O parallax desloca as camadas; sobra evita bordas aparecendo.
+
+## Especificações técnicas
+
+| Tipo | Proporção | Resolução mínima | Formato salvo |
+|---|---|---|---|
+| Céu (opaco) | 16:9 | 2560 × 1440 | PNG ou JPG |
+| Paisagem em faixa | 21:9 | 2560 × 1100 | PNG transparente |
+| Objeto isolado | 1:1 ou 4:3 | 1500 px no maior lado | PNG transparente |
+| Ilustração de card | 4:3 | 1200 × 900 | PNG transparente |
+
+Se o gerador entregar resolução menor, faça upscale (Upscayl, gratuito) **antes** de recortar.
+
+## Fluxo de arquivos
+
+```
+src/assets/scenes/01-hero/_raw/   ← geração original da IA (guarde as variações aqui)
+src/assets/scenes/01-hero/sky.png ← versão final escolhida, recortada, com o nome exato da tabela
+```
+
+Use **exatamente** os nomes de arquivo indicados — o código das cenas vai importá-los por esse nome.
+
+## Checklist geral
+
+Veja [`CHECKLIST.md`](./CHECKLIST.md) — marque cada camada conforme for gerando.

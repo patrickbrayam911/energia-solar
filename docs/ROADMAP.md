@@ -1,0 +1,79 @@
+# Roadmap de implementação
+
+> Atualize os checkboxes e a seção **Status** do `CLAUDE.md` ao fim de cada sessão.
+> Uma fase só termina quando todos os critérios de "Pronto quando" passam.
+
+## Regra: assets faltando NÃO bloqueiam o desenvolvimento
+
+As imagens estão sendo geradas em paralelo. O código precisa funcionar com qualquer subconjunto delas:
+
+- `src/lib/assets.ts` carrega tudo com `import.meta.glob('/src/assets/scenes/*/*.png', { eager: true, import: 'default' })`
+  e expõe `getLayer('01-hero', 'sky')` → `ImageMetadata | null`.
+- **Nunca** use `import sky from '.../sky.png'` direto (quebra o build se o arquivo não existir).
+- Camada ausente → `<Layer>` renderiza um **placeholder**: `div` com gradiente da paleta + forma simples
+  (colina = `clip-path` elíptico, sol = círculo), na mesma posição/profundidade. O parallax funciona igual.
+- Em `npm run dev`, um overlay discreto (canto inferior) lista as camadas faltando. Não aparece em produção.
+- Script `npm run assets:check` compara `docs/prompts/CHECKLIST.md` com os arquivos presentes e imprime o que falta.
+
+---
+
+## Fase 0 — Planejamento ✅
+- [x] Arquitetura (`ARCHITECTURE.md`)
+- [x] Prompts de IA + checklist (`docs/prompts/`)
+- [x] Conteúdo (`docs/CONTENT.md`), simulador (`docs/SIMULATOR.md`), roadmap
+- [x] `CLAUDE.md` + `git init` local
+
+## Fase 1 — Fundação
+- [ ] Confirmar com o usuário: usuário do GitHub (provável `patrickbrayan911`) e nome para o rodapé
+- [ ] Criar repositório `site-paralax` no GitHub (usuário cria ou `gh repo create`), adicionar remote
+- [ ] Scaffold Astro 5 + TypeScript strict **na raiz atual** (sem apagar `docs/`, `src/assets/`, `CLAUDE.md`)
+- [ ] Tailwind v4 (`@tailwindcss/vite`), `src/styles/tokens.css` com os tokens do ARCHITECTURE §6
+- [ ] Fontes Sora + Inter via Fontsource
+- [ ] `astro.config.mjs` com `site` e `base: '/site-paralax'`
+- [ ] `Base.astro` (meta/SEO do CONTENT.md, `lang="pt-BR"`), `index.astro` com as 6 `<section>` vazias + âncoras
+- [ ] `src/content/site.ts` com todo o texto do CONTENT.md
+- [ ] `.github/workflows/deploy.yml` (withastro/action) e Pages configurado
+- [ ] Vitest instalado
+
+**Pronto quando:** `npm run build` passa; site publicado em `https://<usuario>.github.io/site-paralax/`
+mostrando as 6 seções com texto; links de âncora funcionam com o `base`.
+
+## Fase 2 — Motor de parallax
+- [ ] `src/motion/types.ts` (`SceneConfig`, `LayerConfig`)
+- [ ] `src/lib/assets.ts` + placeholders + overlay dev + `assets:check`
+- [ ] `Scene.astro` / `Layer.astro` (usa `<Picture>` com AVIF/WebP, `aria-hidden`, dimensões reservadas)
+- [ ] `motion/provider.ts`: Lenis ↔ gsap.ticker, `gsap.matchMedia` (desktop / mobile / reduce)
+- [ ] `motion/registry.ts`: init lazy por IntersectionObserver, `destroy()`
+- [ ] `motion/day-cycle.ts`: `--day` 0→1 no `:root`, gradiente do céu com `@property`
+- [ ] Efeitos: `parallax`, `rise` (sol), `splitReveal` (títulos)
+- [ ] Hero completo (`scenes/hero.scene.ts`) com pin 150vh
+
+**Pronto quando:** Hero roda a 60 fps no desktop (DevTools Performance sem long tasks no scroll);
+com `prefers-reduced-motion` não há movimento de parallax; funciona sem nenhuma imagem (placeholders)
+e com as imagens reais; CLS = 0.
+
+## Fase 3 — Cenas 2, 3, 5, 6
+- [ ] Como funciona: pin 300vh + scroll horizontal em 4 passos + linha de energia SVG animada
+- [ ] Benefícios: parallax via CSS scroll-driven (fallback GSAP) + contadores animados
+- [ ] Para quem: 3 cards com tilt sutil no hover (desktop) + links WhatsApp
+- [ ] CTA final: pôr do sol, estrelas CSS/SVG, janelas da casa acendem, FAQ `<details>`, rodapé
+- [ ] Header fixo translúcido + menu mobile acessível
+
+**Pronto quando:** página completa navegável do topo ao rodapé em desktop e mobile (375px);
+ciclo do dia contínuo, sem "saltos" de cor entre seções.
+
+## Fase 4 — Simulador
+- [ ] `src/content/simulator.ts` (constantes) + `src/lib/simulate.ts` (função pura)
+- [ ] Testes Vitest com a tabela de casos do SIMULATOR.md
+- [ ] UI: slider + input, região, perfil, resultados com `aria-live`, contagem animada
+- [ ] Botão WhatsApp com mensagem montada
+
+**Pronto quando:** `npm test` passa; navegação por teclado completa no simulador.
+
+## Fase 5 — Polimento e QA
+- [ ] `og-image.jpg`, favicon (sol SVG)
+- [ ] Lighthouse mobile: Performance ≥ 90, Acessibilidade 100, SEO 100
+- [ ] Teste visual Playwright (1440, 1024, 375)
+- [ ] README.md do repositório (para o portfólio: GIF/print, stack, decisões)
+
+**Pronto quando:** metas do ARCHITECTURE §8 atingidas e site publicado.
