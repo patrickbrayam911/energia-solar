@@ -16,6 +16,14 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
   (ex.: `hills.jpg` é uma paisagem fotográfica completa; `house.jpg` é render 3D em fundo cinza).
   O usuário vai refazer — conferir se o bloco `[STYLE]` foi colado por extenso no prompt. Não usar no código até
   estarem em `src/assets/scenes/01-hero/*.png` com os nomes do checklist.
+- **Primeira rodada da cena 02** (03/12/2026): 5 JPGs em `docs/prompts/como-funciona/` (o prompt foi movido para lá).
+  Têm os **mesmos problemas** do Hero: 1024×1024, JPG, render 3D/foto em vez de vetor flat.
+  `panel.jpg` e `inverter.jpg` estão isolados em fundo branco (recortáveis), mas `inverter.jpg` tem o texto
+  "SOLAR INVERTER"; `grid.jpg` e `hills-morning.jpg` são cenas completas (não servem como camada);
+  `home-interior.jpg` é a mais próxima do estilo planejado.
+  **Decisão pendente com o usuário:** manter o estilo flat paper-cut (e regerar) ou trocar a direção de arte
+  para "render 3D suave" (o que o gerador está entregando naturalmente) — se trocar, atualizar `[STYLE]` no
+  `docs/prompts/README.md` e reaproveitar `house`, `panel`, `inverter`.
 - Repositório no GitHub **ainda não existe** — será criado no início da Fase 1. Git local já iniciado.
 - **Pendências a perguntar ao usuário no início da Fase 1:** usuário do GitHub (provável `patrickbrayan911`,
   confirmar) e nome para o crédito no rodapé (`{Seu nome}` em `docs/CONTENT.md`).
