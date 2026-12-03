@@ -1,6 +1,6 @@
 # CLAUDE.md — site-paralax
 
-Landing page de **energia solar** (marca fictícia **Lumen Solar**) com **parallax 2D em camadas**,
+Landing page de **energia solar** (marca fictícia **Lumen Solar**) com **parallax em camadas** (imagens em render 3D suave),
 para o **portfólio** do usuário. PT-BR, conteúdo fixo no código, deploy no **GitHub Pages**.
 Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no CTA final.
 
@@ -10,20 +10,13 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 - Usuário está **gerando as imagens com IA** em paralelo, usando `docs/prompts/`. Ver quais já existem:
   `ls src/assets/scenes/*/` ou o `docs/prompts/CHECKLIST.md`.
-- **Primeira rodada do Hero (03/12/2026):** 8 JPGs em `docs/prompts/hero/` (o prompt do hero também foi
-  movido para `docs/prompts/hero/01-hero.md`). **Ainda não servem como camadas:** são 1024×1024 (não 16:9/21:9),
-  JPG sem transparência e sem fundo magenta, e o estilo saiu **foto/render 3D** em vez de vetor flat paper-cut
-  (ex.: `hills.jpg` é uma paisagem fotográfica completa; `house.jpg` é render 3D em fundo cinza).
-  O usuário vai refazer — conferir se o bloco `[STYLE]` foi colado por extenso no prompt. Não usar no código até
-  estarem em `src/assets/scenes/01-hero/*.png` com os nomes do checklist.
-- **Primeira rodada da cena 02** (03/12/2026): 5 JPGs em `docs/prompts/como-funciona/` (o prompt foi movido para lá).
-  Têm os **mesmos problemas** do Hero: 1024×1024, JPG, render 3D/foto em vez de vetor flat.
-  `panel.jpg` e `inverter.jpg` estão isolados em fundo branco (recortáveis), mas `inverter.jpg` tem o texto
-  "SOLAR INVERTER"; `grid.jpg` e `hills-morning.jpg` são cenas completas (não servem como camada);
-  `home-interior.jpg` é a mais próxima do estilo planejado.
-  **Decisão pendente com o usuário:** manter o estilo flat paper-cut (e regerar) ou trocar a direção de arte
-  para "render 3D suave" (o que o gerador está entregando naturalmente) — se trocar, atualizar `[STYLE]` no
-  `docs/prompts/README.md` e reaproveitar `house`, `panel`, `inverter`.
+- **Direção de arte DECIDIDA (03/12/2026): render 3D suave** (substitui vetor flat). Céus e sóis = CSS.
+- **1ª rodada de imagens** (JPGs 1024×1024 em `docs/prompts/hero/` e `docs/prompts/como-funciona/`, junto
+  com os prompts dessas cenas). Status de cada uma em `docs/prompts/CHECKLIST.md`:
+  6 aproveitáveis após recorte (`house`, `panel`, `home-interior`, `clouds`, `foreground` → dividir em
+  left/right, `mountains` parcial), 4 a regerar (`hills`, `hills-morning`, `grid`, `inverter` — tem texto).
+- **Recorte é tarefa do agente** (Fase 2): `scripts/process-assets.py` com `rembg` + Pillow, de
+  `docs/prompts/<cena>/*.jpg` → `src/assets/scenes/<cena>/<nome>.png`. Não apagar os JPGs originais.
 - Repositório no GitHub **ainda não existe** — será criado no início da Fase 1. Git local já iniciado.
 - **Pendências a perguntar ao usuário no início da Fase 1:** usuário do GitHub (provável `patrickbrayan911`,
   confirmar) e nome para o crédito no rodapé (`{Seu nome}` em `docs/CONTENT.md`).
@@ -41,7 +34,7 @@ _Ao fim de cada sessão: atualize esta seção e os checkboxes de `docs/ROADMAP.
 ## Decisões fechadas (não reabrir sem o usuário pedir)
 
 - Astro 5 + TS strict · Tailwind v4 · GSAP 3 + ScrollTrigger · Lenis · CSS scroll-driven como melhoria progressiva
-- Ilustração **2D em camadas** (sem 3D/WebGL) · sem CMS · sem backend
+- Camadas de imagem em **render 3D suave**, recortadas em PNG (sem WebGL) · céu e sol em CSS · sem CMS · sem backend
 - Contato **só por WhatsApp** (`wa.me`), número fictício `5500000000000`
 - Simulador em **TS puro** (sem React/Preact)
 - `base: '/site-paralax'` · saída estática

@@ -43,8 +43,8 @@ Sem 3D, sem CMS, sem backend. Contato exclusivamente via WhatsApp (`wa.me`).
 `deslocamentoY = progressoDaCena × depth × intensidade` — texto sempre em `depth: 0`.
 
 ```
-depth -1.0  céu            (imagem opaca ou gradiente CSS)
-depth -0.8  sol / lua
+depth -1.0  céu            (gradiente CSS — sem imagem)
+depth -0.8  sol / lua      (CSS radial-gradient)
 depth -0.7  nuvens
 depth -0.6  montanhas distantes
 depth -0.3  colinas / cidade / fazenda solar (plano médio)
@@ -55,8 +55,11 @@ depth +0.5  grama / folhagem de primeiro plano (moldura)
 
 ### Ciclo do dia (global)
 Uma variável `--day` (0 → 1) é ligada ao progresso do scroll da página inteira e interpola o gradiente
-do céu de fundo via `@property` + `color-mix()`. As imagens de céu só existem no Hero e no CTA;
-nas cenas 2–5 o céu é **CSS puro** (menos peso, transição contínua).
+do céu de fundo via `@property` + `color-mix()`. **Céu e sol são 100% CSS em todas as cenas**
+(sem imagens: menos peso, transição contínua). Cores do amanhecer tiradas de `docs/prompts/hero/sky.jpg`.
+
+**Direção de arte das camadas:** imagens com **render 3D suave** (objetos estilizados, luz de estúdio),
+recortadas em PNG e montadas em camadas 2D com parallax — não é WebGL.
 
 ```
 --day: 0.00 amanhecer (#2B2D5C → #F59E6B)
@@ -70,20 +73,21 @@ nas cenas 2–5 o céu é **CSS puro** (menos peso, transição contínua).
 
 ```ts
 // src/scenes/hero.scene.ts
-import sky from '@/assets/scenes/01-hero/sky.png';
+// camadas resolvidas por nome via src/lib/assets.ts (fallback p/ placeholder se faltar)
 export const hero: SceneConfig = {
   id: 'hero',
   height: '150vh',
   pin: true,
   layers: [
-    { id: 'sky',        src: sky, depth: -1 },
-    { id: 'sun',        src: sun, depth: -0.8, effect: 'rise' },
-    { id: 'clouds',     src: clouds, depth: -0.7 },
-    { id: 'mountains',  src: mountains, depth: -0.6 },
-    { id: 'hills',      src: hills, depth: -0.3 },
+    { id: 'sky',        css: 'sky',  depth: -1 },
+    { id: 'sun',        css: 'sun',  depth: -0.8, effect: 'rise' },
+    { id: 'clouds',     image: 'clouds', depth: -0.7, repeatX: true },
+    { id: 'mountains',  image: 'mountains', depth: -0.6 },
+    { id: 'hills',      image: 'hills', depth: -0.3 },
     { id: 'content',    slot: 'default', depth: 0 },
-    { id: 'house',      src: house, depth: 0.2 },
-    { id: 'foreground', src: grass, depth: 0.5, mobile: false },
+    { id: 'house',      image: 'house', depth: 0.2 },
+    { id: 'fg-left',    image: 'foreground-left',  depth: 0.5, mobile: false },
+    { id: 'fg-right',   image: 'foreground-right', depth: 0.5, mobile: false },
   ],
 };
 ```

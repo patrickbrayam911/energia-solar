@@ -5,8 +5,8 @@ Cada arquivo `NN-cena.md` (o do Hero está em `hero/01-hero.md`) lista as camada
 
 ## Ordem recomendada
 
-1. **Gere primeiro `01-hero/sky` e `01-hero/house`.** Eles viram a **referência de estilo** para todo o resto.
-2. Em todas as gerações seguintes, anexe essas duas imagens como referência de estilo
+1. A **referência de estilo** é `hero/house.jpg` (+ `como-funciona/panel.jpg`), já gerados e aprovados.
+2. Em todas as gerações seguintes, anexe essas imagens como referência de estilo
    (Midjourney: `--sref <url>`; ChatGPT/Gemini/Ideogram/Firefly: "use this image as style reference").
 3. Gere cena por cena, na ordem 01 → 06.
 
@@ -15,12 +15,16 @@ Cada arquivo `NN-cena.md` (o do Hero está em `hero/01-hero.md`) lista as camada
 Todo prompt começa com `[STYLE]`. Substitua pelo texto abaixo **sem alterar nada**, para manter consistência:
 
 ```
-[STYLE] = Flat 2D vector illustration in a layered paper-cut style, clean simple silhouettes,
-smooth soft gradients, subtle fine grain texture, no outlines, no text, no logos, minimal detail,
-modern and optimistic mood, cohesive limited color palette: deep navy #0B1A33, warm sun yellow #FFC53D,
-amber #F59E0B, peach #F59E6B, solar-panel blue #1E3A8A, sky blue #7CC4F2, leaf green #2F9E6E,
-dark green #1C5D47, warm cream #F6EEDF.
+[STYLE] = Clean stylized 3D render, soft studio lighting with gentle global illumination and soft
+ambient occlusion, smooth matte materials, simplified realistic shapes with a subtle miniature/diorama
+feel, soft natural shadows, minimal detail, warm optimistic mood, cohesive color palette: deep navy #0B1A33,
+warm sun yellow #FFC53D, amber #F59E0B, peach #F59E6B, solar-panel blue #1E3A8A, sky blue #7CC4F2,
+leaf green #2F9E6E, dark green #1C5D47, warm cream #F6EEDF. No text, no letters, no labels, no logos.
+Not a photograph.
 ```
+
+> Direção de arte: **render 3D suave** (decidido em 03/12/2026, substitui o vetor flat paper-cut).
+> **Céus e sóis NÃO são gerados** — são feitos em CSS (gradientes), pois precisam mudar de cor com o scroll.
 
 ## Camadas isoladas (transparência)
 
@@ -28,13 +32,20 @@ Camadas que **não** são céu precisam de fundo transparente. Duas opções:
 
 - **Se a ferramenta suporta PNG transparente** (ex.: ChatGPT/gpt-image com "transparent background"):
   troque `[ISOLATE]` por `on a fully transparent background, PNG`.
-- **Se não suporta**: use o fundo chroma magenta e remova depois:
+- **Se não suporta**: peça fundo liso e remova depois (o `rembg` usa IA, não chroma — fundo branco/cinza
+  liso também funciona, desde que o objeto não seja da mesma cor). Magenta é o mais seguro:
   ```
   [ISOLATE] = isolated on a solid flat pure magenta (#FF00FF) background, no shadows on the background,
   no gradient in the background, crisp clean edges
   ```
   Remoção: `rembg i entrada.png saida.png` (`pip install "rembg[cli]"`), remove.bg, ou varinha mágica
   no Photopea/GIMP selecionando o magenta. (Magenta porque a paleta tem muito verde — chroma verde estragaria a grama.)
+
+## Proporção: configure no gerador, não só no texto
+
+Quase todos os geradores **ignoram "21:9" escrito no prompt** e entregam 1:1. Escolha a proporção nas
+opções da ferramenta (Midjourney `--ar 21:9`; ChatGPT/Gemini/Firefly/Ideogram: seletor de proporção).
+Se só sair quadrado, use **expandir/outpaint** ("generative expand") para alargar.
 
 ## Regras para camadas de paisagem (montanhas, colinas, grama)
 

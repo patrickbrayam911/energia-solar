@@ -40,6 +40,7 @@ mostrando as 6 seções com texto; links de âncora funcionam com o `base`.
 
 ## Fase 2 — Motor de parallax
 - [ ] `src/motion/types.ts` (`SceneConfig`, `LayerConfig`)
+- [ ] `scripts/process-assets.py` (rembg + Pillow): recortar os ✅ do CHECKLIST para `src/assets/scenes/`
 - [ ] `src/lib/assets.ts` + placeholders + overlay dev + `assets:check`
 - [ ] `Scene.astro` / `Layer.astro` (usa `<Picture>` com AVIF/WebP, `aria-hidden`, dimensões reservadas)
 - [ ] `motion/provider.ts`: Lenis ↔ gsap.ticker, `gsap.matchMedia` (desktop / mobile / reduce)

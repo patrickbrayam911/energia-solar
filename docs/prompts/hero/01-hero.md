@@ -10,14 +10,14 @@ com painéis solares no telhado fica sobre uma colina no lado direito. O título
 
 ---
 
-### 1. `sky.png` — depth -1 · 16:9 · opaco
+### 1. `sky.png` — depth -1 · 16:9 · opaco  ❌ **NÃO GERAR — feito em CSS**
 ```
 [STYLE] Wide dawn sky background, smooth vertical gradient from deep indigo #2B2D5C at the top through
 soft violet to warm peach #F59E6B and pale golden yellow near the horizon at the bottom, a few faint
 fading stars in the upper area, no sun, no clouds, no landscape, empty and calm. 16:9.
 ```
 
-### 2. `sun.png` — depth -0.8 · 1:1 · transparente
+### 2. `sun.png` — depth -0.8 · 1:1 · transparente  ❌ **NÃO GERAR — feito em CSS**
 ```
 [STYLE] A single large rising sun: a perfect circle in warm yellow #FFC53D with a soft glowing halo of
 amber and peach light fading outward, gentle concentric glow rings, centered. [ISOLATE]. 1:1.
@@ -61,5 +61,5 @@ in the center, spanning the full width, occupying the bottom 25% of the frame, e
 [ISOLATE]. 21:9.
 ```
 
-### (Opcional) `sky-mobile.png` — 9:16 · opaco
+### ~~(Opcional) `sky-mobile.png`~~ ❌ não necessário — céu em CSS
 Mesmo prompt do `sky.png`, trocando `16:9` por `9:16, vertical composition`.

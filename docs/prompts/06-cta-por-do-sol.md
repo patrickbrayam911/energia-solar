@@ -7,14 +7,14 @@ Use `01-hero/house.png` como **imagem de referência** para a casa.
 
 ---
 
-### 1. `sky.png` — depth -1 · 16:9 · opaco
+### 1. `sky.png` — depth -1 · 16:9 · opaco  ❌ **NÃO GERAR — feito em CSS**
 ```
 [STYLE] Wide sunset sky background, smooth vertical gradient from deep navy #0B1A33 at the top through
 purple and magenta-pink to glowing orange #F59E0B and golden yellow at the horizon at the bottom, a few
 faint stars appearing in the upper area, no sun, no clouds, no landscape. 16:9.
 ```
 
-### 2. `sun-setting.png` — depth -0.8 · 1:1 · transparente
+### 2. `sun-setting.png` — depth -0.8 · 1:1 · transparente  ❌ **NÃO GERAR — feito em CSS**
 ```
 [STYLE] A single large setting sun: a perfect circle in deep orange-amber #F59E0B with a soft red-orange
 glowing halo fading outward, centered. [ISOLATE]. 1:1.
