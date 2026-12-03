@@ -76,3 +76,23 @@ Use **exatamente** os nomes de arquivo indicados — o código das cenas vai imp
 ## Checklist geral
 
 Veja [`CHECKLIST.md`](./CHECKLIST.md) — marque cada camada conforme for gerando.
+
+## Configuração no Leonardo.ai (ferramenta usada pelo usuário)
+
+O prompt fica igual (`[STYLE]` + descrição + `[ISOLATE]`). Ajustes na interface (nomes podem variar por modelo/versão):
+
+| Opção | Valor |
+|---|---|
+| Modelo | Um que suporte **Transparency** e **Style Reference** (ex.: Phoenix) |
+| Style / preset | **3D Render** (ou "None" se o resultado ficar exagerado) |
+| Aspect ratio | Pela tabela de especificações (16:9, 21:9/"custom", 4:3, 1:1) — **no seletor, não no texto** |
+| Transparency | **Ligado** para camadas isoladas → aí `[ISOLATE]` = `isolated subject, plain empty background` |
+| Image Guidance → Style Reference | `hero/house.jpg` (+ `como-funciona/panel.jpg`), força média |
+| Prompt Enhance | **Desligado** (ele reescreve o prompt e quebra a consistência) |
+| Negative prompt (se o modelo aceitar) | `text, letters, words, logo, watermark, photograph, photorealistic, sky, horizon, frame, border` |
+| Seed | Ao achar um resultado bom, fixe o seed para gerar variações da mesma cena |
+
+Dicas: o Leonardo tem limite de tamanho de prompt — se cortar, encurte o `[STYLE]` removendo a lista de hex
+e deixando só os nomes das cores (`warm yellow, amber, peach, navy, solar-panel blue, leaf green, cream`).
+Modelos de imagem não "leem" hex com precisão; o Style Reference pesa mais na paleta.
+Para alargar uma imagem boa que saiu quadrada: **Canvas Editor → Outpaint**.
