@@ -10,6 +10,12 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 - Usuário está **gerando as imagens com IA** em paralelo, usando `docs/prompts/`. Ver quais já existem:
   `ls src/assets/scenes/*/` ou o `docs/prompts/CHECKLIST.md`.
+- **Primeira rodada do Hero (03/12/2026):** 8 JPGs em `docs/prompts/hero/` (o prompt do hero também foi
+  movido para `docs/prompts/hero/01-hero.md`). **Ainda não servem como camadas:** são 1024×1024 (não 16:9/21:9),
+  JPG sem transparência e sem fundo magenta, e o estilo saiu **foto/render 3D** em vez de vetor flat paper-cut
+  (ex.: `hills.jpg` é uma paisagem fotográfica completa; `house.jpg` é render 3D em fundo cinza).
+  O usuário vai refazer — conferir se o bloco `[STYLE]` foi colado por extenso no prompt. Não usar no código até
+  estarem em `src/assets/scenes/01-hero/*.png` com os nomes do checklist.
 - Repositório no GitHub **ainda não existe** — será criado no início da Fase 1. Git local já iniciado.
 - **Pendências a perguntar ao usuário no início da Fase 1:** usuário do GitHub (provável `patrickbrayan911`,
   confirmar) e nome para o crédito no rodapé (`{Seu nome}` em `docs/CONTENT.md`).

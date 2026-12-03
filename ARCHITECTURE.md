@@ -190,5 +190,5 @@ export default defineConfig({
 2. **Fundação** — Astro + Tailwind + tokens + Base layout + deploy no Pages (página vazia no ar).
 3. **Motor** — MotionProvider, Scene/Layer, DayCycle, efeitos base. Validar com o Hero.
 4. **Cenas 2–6** — montagem com conteúdo de `site.ts`.
-5. **Simulador** — ilha interativa.
+5. **Simulador** — TS puro + testes Vitest.
 6. **Polimento + QA** — mobile, reduced-motion, Lighthouse, og-image.

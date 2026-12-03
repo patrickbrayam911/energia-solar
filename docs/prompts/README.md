@@ -1,6 +1,6 @@
 # Prompts de IA — Camadas do Parallax
 
-Cada arquivo `NN-cena.md` lista as camadas daquela cena: **nome do arquivo final**, **onde salvar**,
+Cada arquivo `NN-cena.md` (o do Hero está em `hero/01-hero.md`) lista as camadas daquela cena: **nome do arquivo final**, **onde salvar**,
 **proporção** e o **prompt** (em inglês, pois os geradores respondem melhor).
 
 ## Ordem recomendada
