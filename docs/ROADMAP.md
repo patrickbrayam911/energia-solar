@@ -59,11 +59,13 @@ com `prefers-reduced-motion` não há movimento de parallax; funciona sem nenhum
 e com as imagens reais; CLS = 0.
 
 ## Fase 3 — Cenas 2, 3, 5, 6
-- [ ] Como funciona: pin 300vh + scroll horizontal em 4 passos + linha de energia SVG animada
-- [ ] Benefícios: parallax via CSS scroll-driven (fallback GSAP) + contadores animados
-- [ ] Para quem: 3 cards com tilt sutil no hover (desktop) + links WhatsApp
-- [ ] CTA final: pôr do sol, estrelas CSS/SVG, janelas da casa acendem, FAQ `<details>`, rodapé
-- [ ] Header fixo translúcido + menu mobile acessível
+- [x] Como funciona: pin 320svh (só desktop) + trilho horizontal em 4 passos + linha de energia (scaleX + faísca)
+- [x] Benefícios: parallax via CSS scroll-driven (fallback GSAP) + contadores animados + ícones Lucide
+- [x] Para quem: 3 cards com tilt sutil no hover (desktop) + links WhatsApp
+- [x] CTA final: pôr do sol, estrelas (tiles SVG), janelas da casa acendem, FAQ `<details>`, rodapé
+- [x] Header fixo translúcido + menu mobile acessível (`<dialog>`, trava a rolagem) + link "pular para o conteúdo"
+- [x] Recorte das camadas das cenas 2, 3, 5, 6 (métodos por imagem no MANIFEST)
+- [ ] Trocar as camadas emprestadas/placeholder quando as imagens da 3ª rodada chegarem (`docs/prompts/REGERAR.md`)
 
 **Pronto quando:** página completa navegável do topo ao rodapé em desktop e mobile (375px);
 ciclo do dia contínuo, sem "saltos" de cor entre seções.

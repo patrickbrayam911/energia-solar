@@ -111,3 +111,89 @@
   visibility: hidden;
   animation: reveal-fallback 0s 3s forwards;
 }
+
+/* --------------------------------------------- Pin só no desktop (cena "Como funciona") */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pin-desktop {
+    height: var(--scene-h);
+  }
+  .pin-desktop > .scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+/* ------------------------------- Parallax por CSS scroll-driven (melhoria progressiva) */
+@keyframes parallax-view {
+  from { transform: translateY(calc(var(--depth) * var(--travel, 18svh))); }
+  to { transform: translateY(calc(var(--depth) * var(--travel, 18svh) * -1)); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-effect='parallax-css'] {
+      animation: parallax-view linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@media (max-width: 1023.98px) {
+  [data-effect='parallax-css'] {
+    --travel: 10svh;
+  }
+}
+
+/* ------------------------------------------------------------- Pôr do sol e estrelas */
+.sun-dusk {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffe0a3 0%,
+    #ffb54d 28%,
+    #f59e0b 40%,
+    rgb(239 100 60 / 0.4) 52%,
+    rgb(200 70 80 / 0.14) 64%,
+    transparent 72%
+  );
+  scale: 2.2;
+}
+
+/* Estrelas: tiles SVG (rasterizados uma vez). Degradês radiais em tela cheia custavam ~200ms/frame. */
+.stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420'%3E%3Ccircle cx='207' cy='48' r='0.9' fill='%23fff'/%3E%3Ccircle cx='526' cy='30' r='0.8' fill='%23fde7b0'/%3E%3Ccircle cx='137' cy='27' r='0.8' fill='%23fff'/%3E%3Ccircle cx='58' cy='134' r='1.0' fill='%23fff'/%3E%3Ccircle cx='606' cy='199' r='0.8' fill='%23fff'/%3E%3Ccircle cx='369' cy='125' r='1.1' fill='%23fff'/%3E%3Ccircle cx='356' cy='42' r='0.8' fill='%23fde7b0'/%3E%3Ccircle cx='75' cy='97' r='1.0' fill='%23fff'/%3E%3Ccircle cx='66' cy='180' r='0.6' fill='%23fff'/%3E%3Ccircle cx='351' cy='20' r='0.5' fill='%23fff'/%3E%3Ccircle cx='318' cy='167' r='1.0' fill='%23fff'/%3E%3Ccircle cx='375' cy='143' r='0.7' fill='%23fff'/%3E%3Ccircle cx='447' cy='77' r='0.8' fill='%23fde7b0'/%3E%3Ccircle cx='317' cy='108' r='0.8' fill='%23fde7b0'/%3E%3Ccircle cx='627' cy='37' r='0.8' fill='%23fff'/%3E%3Ccircle cx='97' cy='154' r='0.5' fill='%23fde7b0'/%3E%3Ccircle cx='50' cy='176' r='1.0' fill='%23fff'/%3E%3Ccircle cx='218' cy='110' r='0.8' fill='%23fff'/%3E%3Ccircle cx='44' cy='29' r='0.7' fill='%23fde7b0'/%3E%3Ccircle cx='425' cy='19' r='0.9' fill='%23fde7b0'/%3E%3Ccircle cx='370' cy='215' r='0.8' fill='%23fde7b0'/%3E%3Ccircle cx='247' cy='211' r='0.5' fill='%23fff'/%3E%3Ccircle cx='227' cy='192' r='0.8' fill='%23fff'/%3E%3Ccircle cx='492' cy='41' r='0.6' fill='%23fff'/%3E%3Ccircle cx='587' cy='156' r='0.6' fill='%23fff'/%3E%3Ccircle cx='352' cy='278' r='1.0' fill='%23fde7b0'/%3E%3C/svg%3E");
+  background-size: 640px 420px;
+}
+.stars::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='380'%3E%3Ccircle cx='145' cy='118' r='1.1' fill='%23fff'/%3E%3Ccircle cx='498' cy='43' r='1.0' fill='%23fff'/%3E%3Ccircle cx='342' cy='3' r='1.4' fill='%23fff'/%3E%3Ccircle cx='137' cy='1' r='1.2' fill='%23fff'/%3E%3Ccircle cx='317' cy='91' r='1.0' fill='%23fff'/%3E%3Ccircle cx='237' cy='248' r='1.5' fill='%23fff'/%3E%3Ccircle cx='207' cy='112' r='1.2' fill='%23fff'/%3E%3C/svg%3E");
+  background-size: 520px 380px;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------- "Como funciona": linha de energia */
+.energy-line {
+  background: linear-gradient(90deg, var(--sun-warm), var(--sun) 60%, #fff3c4);
+  box-shadow: 0 0 12px 2px rgb(255 197 61 / 0.6);
+  transform-origin: left center;
+}
+.energy-spark {
+  background: radial-gradient(circle, #fff 0 20%, var(--sun) 35%, rgb(255 197 61 / 0) 70%);
+}
+
+/* Cena sem pin terminando em paisagem: dissolve a borda de baixo no céu global. */
+.stage-fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}

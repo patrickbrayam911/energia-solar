@@ -22,9 +22,11 @@ export interface Step {
   text: string;
 }
 
+/** Ícones Lucide usados nos cards (mapeados em components/sections/Benefits.astro). */
+export type BenefitIcon = 'piggy-bank' | 'trending-up' | 'house' | 'shield-check' | 'leaf' | 'zap';
+
 export interface Benefit {
-  /** Nome do ícone Lucide */
-  icon: string;
+  icon: BenefitIcon;
   title: string;
   text: string;
 }
@@ -84,6 +86,12 @@ export const site = {
     cta: { label: 'Simular economia', href: '#simulador' } satisfies Link,
     menuOpenLabel: 'Abrir menu',
     menuCloseLabel: 'Fechar menu',
+    navLabel: 'Principal',
+    menuLabel: 'Menu',
+  },
+
+  a11y: {
+    skipLink: 'Pular para o conteúdo',
   },
 
   hero: {
@@ -137,7 +145,7 @@ export const site = {
         text: 'Depois disso, a energia é praticamente gratuita por mais de 20 anos.',
       },
       {
-        icon: 'home',
+        icon: 'house',
         title: 'Imóvel mais valorizado',
         text: 'Imóveis com energia solar valem mais e vendem mais rápido.',
       },

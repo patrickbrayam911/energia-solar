@@ -1,0 +1,41 @@
+---
+// Ilustração dentro do conteúdo (passos, cards). Mesmo loader das camadas: sem PNG → placeholder.
+import { Picture } from 'astro:assets';
+import { getLayer } from '../../lib/assets';
+import type { SceneFolder } from '../../motion/types';
+
+interface Props {
+  folder: SceneFolder;
+  image: string;
+  sizes: string;
+  /** Proporção do placeholder. */
+  aspect?: string;
+  class?: string;
+  imgClass?: string;
+}
+
+const { folder, image, sizes, aspect = '4/3', class: className, imgClass } = Astro.props;
+const img = getLayer(folder, image);
+---
+
+<div class={className} aria-hidden="true">
+  {
+    img ? (
+      <Picture
+        src={img}
+        alt=""
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[480, 800, 1200].filter((w) => w <= img.width)}
+        sizes={sizes}
+        loading="lazy"
+        class:list={['block h-auto w-full select-none', imgClass]}
+        draggable="false"
+      />
+    ) : (
+      <div class="ph ph-object grid place-items-center" style={`aspect-ratio:${aspect}`} data-missing={`${folder}/${image}.png`}>
+        <slot name="placeholder" />
+      </div>
+    )
+  }
+</div>

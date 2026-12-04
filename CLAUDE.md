@@ -6,9 +6,14 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fases 1 e 2 concluídas (04/12/2026). Próxima: **Fase 3 — Cenas 2, 3, 5, 6**.
+**Fase atual:** Fases 1, 2 e 3 concluídas (04/12/2026). Próxima: **Fase 4 — Simulador** (`docs/SIMULATOR.md`).
 - **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.
   O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
+- Fase 3 pronta: Header, Como funciona (trilho horizontal), Benefícios, Para quem, CTA final + FAQ.
+  Camadas sem PNG próprio: `inverter`, `grid` (placeholder com ícone), `hills-morning` e `foreground-dusk`
+  (emprestadas do hero com filtro) — trocam sozinhas quando o PNG existir. Overlay dev lista quais são.
+- **Dev server:** depois de instalar pacote novo, reiniciar com `npm run dev -- --force` (senão: 504 "Outdated
+  Optimize Dep" e o JS não roda). No dev as imagens demoram a aparecer (AVIF gerado na hora); no build não.
 - Fase 2 pronta: motor (Lenis + GSAP/ScrollTrigger/SplitText), `Scene`/`Layer`, placeholders + overlay dev,
   `assets:check`, ciclo do dia (céu com crossfade), Hero completo. Decisões de implementação em ARCHITECTURE §4.
 - Recorte: `npm run assets:process [-- 01-hero/house]` (venv `.venv/` com rembg, OpenCV, Pillow). Hero OK;

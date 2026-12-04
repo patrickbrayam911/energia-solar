@@ -1,17 +1,32 @@
 ---
-// Só em `npm run dev`: lista as camadas que ainda são placeholder.
-import { missingLayers } from '../../lib/assets';
+// Só em `npm run dev`: lista as camadas/ilustrações sem PNG próprio.
+import { getLayer, missingLayers } from '../../lib/assets';
 import { scenes } from '../../scenes';
+import { stepImages } from '../../scenes/how-it-works.scene';
+import { audienceImages } from '../../scenes/audience.scene';
+import type { SceneFolder } from '../../motion/types';
 
-const missing = import.meta.env.DEV ? missingLayers(scenes) : [];
+const contentImages: [SceneFolder, string][] = [
+  ...stepImages.map((name): [SceneFolder, string] => ['02-como-funciona', name]),
+  ...Object.values(audienceImages).map((name): [SceneFolder, string] => ['05-para-quem', name]),
+];
+
+const missing = import.meta.env.DEV
+  ? [
+      ...missingLayers(scenes),
+      ...contentImages
+        .filter(([folder, name]) => !getLayer(folder, name))
+        .map(([folder, name]) => ({ file: `${folder}/${name}.png`, borrowed: false })),
+    ]
+  : [];
 ---
 
 {
   missing.length > 0 && (
     <details class="fixed bottom-3 left-3 z-50 max-w-xs rounded-lg bg-ink/85 px-3 py-2 font-mono text-xs text-sand shadow-lg">
-      <summary class="cursor-pointer">⚠ {missing.length} camada(s) com placeholder</summary>
+      <summary class="cursor-pointer">⚠ {missing.length} camada(s) sem PNG próprio</summary>
       <ul class="mt-2 space-y-1">
-        {missing.map((file) => <li>{file}</li>)}
+        {missing.map(({ file, borrowed }) => <li>{file} · {borrowed ? 'emprestada' : 'placeholder'}</li>)}
       </ul>
     </details>
   )

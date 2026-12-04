@@ -1,0 +1,56 @@
+---
+import PiggyBank from '@lucide/astro/icons/piggy-bank';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import House from '@lucide/astro/icons/house';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Leaf from '@lucide/astro/icons/leaf';
+import Zap from '@lucide/astro/icons/zap';
+import Scene from '../scene/Scene.astro';
+import { benefits as scene } from '../../scenes/benefits.scene';
+import { site, type BenefitIcon } from '../../content/site';
+
+const { benefits } = site;
+const icons = {
+  'piggy-bank': PiggyBank,
+  'trending-up': TrendingUp,
+  house: House,
+  'shield-check': ShieldCheck,
+  leaf: Leaf,
+  zap: Zap,
+} satisfies Record<BenefitIcon, unknown>;
+const nf = new Intl.NumberFormat('pt-BR');
+---
+
+<Scene scene={scene} stageClass="stage-fade-bottom">
+  <div class="mx-auto max-w-6xl px-6 pt-28 pb-[42svh] lg:pb-[52svh]">
+    <h2 class="text-3xl font-bold sm:text-4xl" data-reveal="scroll">{benefits.title}</h2>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.cards.map((card) => {
+          const Icon = icons[card.icon];
+          return (
+            <li class="rounded-2xl bg-sand/90 p-6 shadow-sm backdrop-blur-sm" data-card>
+              <span class="grid size-11 place-items-center rounded-xl bg-sun/30 text-panel">
+                <Icon class="size-6" stroke-width={1.75} aria-hidden="true" />
+              </span>
+              <h3 class="mt-4 text-lg font-semibold">{card.title}</h3>
+              <p class="mt-2 text-ink/80">{card.text}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <dl class="mt-14 grid gap-6 rounded-3xl bg-sand/85 p-8 text-center shadow-sm backdrop-blur-sm sm:grid-cols-3">
+      {
+        benefits.stats.map((stat) => (
+          <div class="flex flex-col-reverse">
+            <dt class="mt-1">{stat.label}</dt>
+            <dd class="font-display text-4xl font-bold text-panel tabular-nums">{stat.prefix}<span data-count={stat.value}>{nf.format(stat.value)}</span>{stat.suffix}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Scene>

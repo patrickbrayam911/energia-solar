@@ -55,7 +55,7 @@
 - **Cards (ícone Lucide · título · texto):**
   1. `piggy-bank` · **Até 95% de economia** · Sua conta de luz cai para a taxa mínima da distribuidora.
   2. `trending-up` · **Retorno em 3 a 5 anos** · Depois disso, a energia é praticamente gratuita por mais de 20 anos.
-  3. `home` · **Imóvel mais valorizado** · Imóveis com energia solar valem mais e vendem mais rápido.
+  3. `house` · **Imóvel mais valorizado** · Imóveis com energia solar valem mais e vendem mais rápido.
   4. `shield-check` · **25 anos de garantia** · Painéis com garantia de performance e monitoramento pelo app.
   5. `leaf` · **Energia 100% limpa** · Menos CO₂ na atmosfera, sem barulho e sem poluição.
   6. `zap` · **Proteção contra aumentos** · Fique livre dos reajustes e bandeiras tarifárias.

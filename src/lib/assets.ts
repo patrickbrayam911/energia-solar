@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { SceneConfig, SceneFolder } from '../motion/types';
+import type { ImageLayer, SceneConfig, SceneFolder } from '../motion/types';
 
 /**
  * Carrega todas as camadas existentes sem importar nenhum PNG diretamente:
@@ -14,11 +14,34 @@ export function getLayer(folder: SceneFolder, name: string): ImageMetadata | nul
   return files[`/src/assets/scenes/${folder}/${name}.png`] ?? null;
 }
 
-/** Camadas de imagem declaradas nas cenas que ainda não têm PNG. */
-export function missingLayers(scenes: SceneConfig[]): string[] {
+export interface ResolvedLayer {
+  img: ImageMetadata | null;
+  filter?: string;
+  /** true = usando a imagem de outra cena (layer.fallback) */
+  borrowed: boolean;
+}
+
+/** PNG próprio → fallback de outra cena (com filtro) → null (placeholder). */
+export function resolveLayer(folder: SceneFolder, layer: ImageLayer): ResolvedLayer {
+  const own = getLayer(folder, layer.image);
+  if (own) return { img: own, filter: layer.filter, borrowed: false };
+  if (layer.fallback) {
+    const other = getLayer(layer.fallback.folder, layer.fallback.image);
+    if (other) {
+      const filter = [layer.filter, layer.fallback.filter].filter(Boolean).join(' ') || undefined;
+      return { img: other, filter, borrowed: true };
+    }
+  }
+  return { img: null, borrowed: false };
+}
+
+/** Camadas de imagem sem PNG próprio: `placeholder` ou `emprestada` (usando fallback). */
+export function missingLayers(scenes: SceneConfig[]): { file: string; borrowed: boolean }[] {
   return scenes.flatMap((scene) =>
-    scene.layers
-      .filter((layer) => layer.kind === 'image' && !getLayer(scene.folder, layer.image))
-      .map((layer) => `${scene.folder}/${layer.kind === 'image' ? layer.image : layer.id}.png`),
+    scene.layers.flatMap((layer) => {
+      if (layer.kind !== 'image') return [];
+      const { img, borrowed } = resolveLayer(scene.folder, layer);
+      return img && !borrowed ? [] : [{ file: `${scene.folder}/${layer.image}.png`, borrowed }];
+    }),
   );
 }

@@ -120,6 +120,15 @@ Decisões de implementação (Fase 2):
 - **Céu**: 6 degradês fixos empilhados (`.sky > div`), crossfade só por opacidade em `day-cycle.ts`.
 - As configs de cena só existem no build; no navegador o motor lê `data-depth` / `data-effect` das camadas.
 
+Decisões de implementação (Fase 3):
+- `SceneConfig.pin`: `'all'` (hero, CTA) ou `'desktop'` (Como funciona: no celular/reduced-motion vira lista).
+  A altura fica no `.scene-pin` (não na `<section>`), para a seção poder ter conteúdo depois do pin (FAQ).
+- **Camada emprestada** (`fallback`): enquanto o PNG próprio não existe, usa o de outra cena com filtro CSS
+  (colinas da manhã = colinas do hero clareadas; capim do anoitecer = capim do hero escurecido).
+- **Casa acendendo**: a mesma `house-night` duas vezes — uma "apagada" por filtro, outra acesa em `fade-in`.
+- **Estrelas** em tiles SVG (data URI): os degradês radiais em tela cheia custavam ~200 ms por frame.
+- Ilustrações dentro do conteúdo (passos, cards) usam `SceneImage.astro` (mesmo loader, mesmo placeholder).
+
 ---
 
 ## 5. Estrutura de pastas

@@ -45,17 +45,16 @@ class Job:
     scene: str  # pasta em src/assets/scenes/
     name: str  # nome final (sem .png)
     source: str  # <pasta>/<arquivo sem extensão> em docs/prompts/
-    method: str = "flood"  # 'flood' | 'sky' | 'rembg'
+    method: str = "flood"  # 'flood' | 'sky' | 'rembg' | 'keep' (mantém o fundo: ilustração de card)
     seeds: str = "border"  # flood: 'border' (4 bordas) | 'top' (só o topo: paisagens)
     tol: int = 3  # flood: diferença máxima entre pixels vizinhos
     split: str | None = None  # 'left' | 'right': metade da imagem (moitas do primeiro plano)
+    main_only: bool = False  # descarta pedaços soltos (ex.: sol desenhado no céu de uma paisagem)
 
 
 # Camadas ✅/⚠️ do docs/prompts/CHECKLIST.md. As 🔁 (inverter, grid, hills-morning, coin-sun)
 # entram aqui quando forem regeradas.
-# Conferidas (04/12/2026): 01-hero inteiro OK. Ajustar na Fase 3 (resultado ruim com o método atual):
-#   mountains-dusk (horizonte não detectado), house-night e foreground-dusk (fundo escuro ≈ objeto),
-#   residential/rural (base irregular), commercial (disco laranja fica), solar-farm-far (sol desenhado fica).
+# Conferidas (04/12/2026): todas as camadas abaixo saem limpas. Cards de 05-para-quem mantêm o fundo.
 MANIFEST: list[Job] = [
     Job("01-hero", "clouds", "hero/clouds"),
     Job("01-hero", "mountains", "hero/mountains", method="sky"),
@@ -66,18 +65,19 @@ MANIFEST: list[Job] = [
     Job("02-como-funciona", "panel", "como-funciona/panel"),
     Job("02-como-funciona", "home-interior", "como-funciona/home-interior"),
     Job("03-beneficios", "clouds-noon", "beneficios/clouds-noon"),
-    Job("03-beneficios", "solar-farm-far", "beneficios/solar-farm-far", seeds="top"),
+    Job("03-beneficios", "solar-farm-far", "beneficios/solar-farm-far", seeds="top", main_only=True),
     Job("03-beneficios", "solar-farm-near", "beneficios/solar-farm-near", seeds="top"),
     Job("03-beneficios", "tree-left", "beneficios/tree-left"),
     Job("04-simulador", "city-far", "simulador/city-far", method="sky"),
     Job("04-simulador", "rooftops", "simulador/rooftops", seeds="top"),
-    Job("05-para-quem", "residential", "para-quem/residential"),
-    Job("05-para-quem", "commercial", "para-quem/commercial"),
-    Job("05-para-quem", "rural", "para-quem/rural"),
+    Job("05-para-quem", "residential", "para-quem/residential", method="keep"),
+    Job("05-para-quem", "commercial", "para-quem/commercial", method="keep"),
+    Job("05-para-quem", "rural", "para-quem/rural", method="keep"),
     Job("06-cta-por-do-sol", "mountains-dusk", "cta-por-do-sol/mountains-dusk", method="sky"),
-    Job("06-cta-por-do-sol", "hills-dusk", "cta-por-do-sol/hills-dusk", seeds="top"),
-    Job("06-cta-por-do-sol", "house-night", "cta-por-do-sol/house-night"),
-    Job("06-cta-por-do-sol", "foreground-dusk", "cta-por-do-sol/foreground-dusk", seeds="top"),
+    Job("06-cta-por-do-sol", "hills-dusk", "cta-por-do-sol/hills-dusk", seeds="top", main_only=True),
+    Job("06-cta-por-do-sol", "house-night", "cta-por-do-sol/house-night", method="rembg"),
+    # foreground-dusk: recorte ruim (capim escuro em fundo escuro) → a cena 06 usa o foreground do hero
+    # escurecido por filtro CSS. Regerar com fundo claro (docs/prompts/REGERAR.md #7) e reativar aqui.
 ]
 
 
@@ -132,6 +132,8 @@ def remove_sky(img: Image.Image, lo: float = 10, hi: float = 34, row_tol: float 
     median = np.median(smooth, axis=1)
     deviation = np.percentile(np.abs(smooth - median[:, None, :]).max(axis=2), 97, axis=1)
     start = h // 20  # ignora vinheta/ruído no topo
+    # Céu com vinheta varia na horizontal: a tolerância acompanha o "ruído" do terço de cima.
+    row_tol = max(row_tol, 2.2 * float(np.median(deviation[start : h // 3])))
     rough = deviation > row_tol
     horizon = next((y for y in range(start, h - 3) if rough[y : y + 3].all()), h)
     sky = median.copy()
@@ -143,6 +145,19 @@ def remove_sky(img: Image.Image, lo: float = 10, hi: float = 34, row_tol: float 
     a = alpha[..., None]
     fg = np.where(a > 0.02, (rgb - (1 - a) * sky[:, None, :]) / np.maximum(a, 0.02), rgb)
     return Image.fromarray(np.dstack([np.clip(fg, 0, 255), alpha * 255]).astype(np.uint8), "RGBA")
+
+
+def keep_main_component(img: Image.Image) -> Image.Image:
+    """Mantém só o maior bloco opaco (a paisagem); some com sol, riscos e pássaros soltos."""
+    rgba = np.array(img)
+    solid = (rgba[..., 3] > 32).astype(np.uint8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(solid, connectivity=8)
+    if count <= 2:
+        return img
+    main = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    keep = cv2.dilate((labels == main).astype(np.uint8), np.ones((5, 5), np.uint8))  # preserva a borda suave
+    rgba[..., 3] = (rgba[..., 3] * keep).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
 
 
 def already_transparent(img: Image.Image) -> bool:
@@ -172,13 +187,18 @@ def process(job: Job) -> Path | None:
         return None
 
     img = Image.open(src).convert("RGBA")
-    if not already_transparent(img):
+    if job.method == "keep":
+        pass
+    elif not already_transparent(img):
         if job.method == "sky":
             img = remove_sky(img)
         elif job.method == "rembg":
             img = remove_rembg(img)
         else:
             img = remove_flood(img, job.seeds, job.tol)
+
+    if job.main_only:
+        img = keep_main_component(img)
 
     if job.split:
         half = img.width // 2

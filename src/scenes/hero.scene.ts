@@ -8,7 +8,7 @@ export const hero: SceneConfig = {
   id: 'inicio',
   folder: '01-hero',
   height: '150svh',
-  pin: true,
+  pin: 'all',
   intensity: 0.22,
   layers: [
     {

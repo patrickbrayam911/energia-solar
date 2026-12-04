@@ -1,0 +1,105 @@
+---
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import Logo from './Logo.astro';
+import { site } from '../../content/site';
+import { url } from '../../lib/url';
+
+const { header, brand } = site;
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-40 text-sand" data-header>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5">
+    <a href={url('#inicio')} aria-label={brand.name}><Logo /></a>
+
+    <nav aria-label={header.navLabel} class="hidden lg:block">
+      <ul class="flex gap-7 text-sm font-medium">
+        {header.nav.map((link) => <li><a class="hover:text-sun" href={url(link.href)}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a
+      class="hidden rounded-full bg-sun px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-sun-warm lg:inline-block"
+      href={url(header.cta.href)}
+    >
+      {header.cta.label}
+    </a>
+
+    <button
+      type="button"
+      class="grid size-11 place-items-center rounded-full lg:hidden"
+      aria-label={header.menuOpenLabel}
+      aria-controls="menu-mobile"
+      aria-expanded="false"
+      data-menu-open
+    >
+      <Menu class="size-6" aria-hidden="true" />
+    </button>
+  </div>
+
+  <dialog id="menu-mobile" class="mobile-menu bg-night text-sand" aria-label={header.menuLabel} data-menu data-lenis-prevent>
+    <div class="flex items-center justify-between px-6 py-3.5">
+      <Logo />
+      <button type="button" class="grid size-11 place-items-center rounded-full" aria-label={header.menuCloseLabel} data-menu-close>
+        <X class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+    <nav aria-label={header.menuLabel} class="px-6 pt-8">
+      <ul class="space-y-6 font-display text-3xl font-semibold">
+        {header.nav.map((link) => <li><a class="hover:text-sun" href={url(link.href)}>{link.label}</a></li>)}
+      </ul>
+      <a class="mt-10 inline-block rounded-full bg-sun px-7 py-3 font-semibold text-ink" href={url(header.cta.href)}>
+        {header.cta.label}
+      </a>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .site-header {
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .site-header[data-scrolled] {
+    background-color: rgb(11 26 51 / 0.72);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgb(246 238 223 / 0.08);
+  }
+  .mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+  }
+  .mobile-menu::backdrop {
+    background: transparent;
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu]')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+
+  // Fundo translúcido depois de rolar um pouco.
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    openBtn.setAttribute('aria-expanded', String(open));
+    window.dispatchEvent(new CustomEvent(open ? 'scroll:lock' : 'scroll:unlock'));
+  };
+  openBtn.addEventListener('click', () => {
+    dialog.showModal();
+    setOpen(true);
+  });
+  dialog.addEventListener('close', () => setOpen(false));
+  dialog.querySelector('[data-menu-close]')!.addEventListener('click', () => dialog.close());
+  // Link do menu: fecha antes de rolar até a seção.
+  dialog.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) dialog.close();
+  });
+</script>

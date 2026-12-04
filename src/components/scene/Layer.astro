@@ -1,6 +1,6 @@
 ---
 import { Picture, getImage } from 'astro:assets';
-import { getLayer } from '../../lib/assets';
+import { resolveLayer } from '../../lib/assets';
 import type { CssLayer, ImageLayer, SceneFolder } from '../../motion/types';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { layer, folder, priority = false, z } = Astro.props;
-const img = layer.kind === 'image' ? getLayer(folder, layer.image) : null;
+const { img, filter } = layer.kind === 'image' ? resolveLayer(folder, layer) : { img: null, filter: undefined };
 
 // Nuvens repetidas: uma imagem otimizada usada como background repeat-x.
 const repeatBg =
@@ -26,37 +26,47 @@ const classes = [
   layer.mobile === false && 'max-lg:hidden',
   layer.kind === 'image' && layer.flipX && '-scale-x-100',
 ];
+const effect = layer.effect ?? 'parallax';
+const innerStyle = [effect === 'parallax-css' && `--depth:${layer.depth}`, filter && `filter:${filter}`]
+  .filter(Boolean)
+  .join(';');
 ---
 
 <!-- Caixa externa só posiciona (pode usar translate/scale do CSS); a interna é a animada
      pelo GSAP — que reescreve o transform e descartaria esse posicionamento. -->
 <div class:list={classes} style={`z-index:${z}`} aria-hidden="true">
-  <div class="h-full w-full" data-layer={layer.id} data-depth={layer.depth} data-effect={layer.effect ?? 'parallax'}>
-  {
-    layer.kind === 'css' ? (
-      <div class={`h-full w-full ${layer.css}`} />
-    ) : repeatBg ? (
-      <div class="layer-repeat h-full w-full" style={`background-image:url(${repeatBg})`} />
-    ) : img ? (
-      <Picture
-        src={img}
-        alt=""
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[640, 1024, 1600, 2400].filter((w) => w <= img.width)}
-        sizes={layer.sizes ?? '100vw'}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchpriority={priority && layer.depth >= 0 ? 'high' : 'auto'}
-        class="block h-auto w-full select-none"
-        draggable="false"
-      />
-    ) : (
-      <div
-        class={`ph ph-${layer.placeholder}`}
-        style={`aspect-ratio:${layer.aspect}`}
-        data-missing={`${folder}/${layer.image}.png`}
-      />
-    )
-  }
+  <div
+    class="h-full w-full"
+    style={innerStyle || undefined}
+    data-layer={layer.id}
+    data-depth={layer.depth}
+    data-effect={effect}
+  >
+    {
+      layer.kind === 'css' ? (
+        <div class={`h-full w-full ${layer.css}`} />
+      ) : repeatBg ? (
+        <div class="layer-repeat h-full w-full" style={`background-image:url(${repeatBg})`} />
+      ) : img ? (
+        <Picture
+          src={img}
+          alt=""
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[640, 1024, 1600, 2400].filter((w) => w <= img.width)}
+          sizes={layer.sizes ?? '100vw'}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority && layer.depth >= 0 ? 'high' : 'auto'}
+          class="block h-auto w-full select-none"
+          draggable="false"
+        />
+      ) : (
+        <div
+          class={`ph ph-${layer.placeholder}`}
+          style={`aspect-ratio:${layer.aspect}`}
+          data-missing={`${folder}/${layer.image}.png`}
+        />
+      )
+    }
   </div>
 </div>

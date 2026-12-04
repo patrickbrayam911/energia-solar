@@ -1,0 +1,44 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Scene from '../scene/Scene.astro';
+import SceneImage from '../scene/SceneImage.astro';
+import { audience as scene, audienceImages } from '../../scenes/audience.scene';
+import { site } from '../../content/site';
+import { whatsappLink } from '../../lib/whatsapp';
+
+const { audience } = site;
+---
+
+<Scene scene={scene}>
+  <div class="mx-auto max-w-6xl px-6 py-28">
+    <h2 class="text-3xl font-bold sm:text-4xl" data-reveal="scroll">{audience.title}</h2>
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        audience.cards.map((card) => (
+          <li class="tilt-card flex flex-col overflow-hidden rounded-3xl bg-sand shadow-lg" data-tilt>
+            <SceneImage
+              folder={scene.folder}
+              image={audienceImages[card.id]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              aspect="4/3"
+              imgClass="aspect-[4/3] object-cover"
+            />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-semibold">{card.title}</h3>
+              <p class="mt-2 flex-1 text-ink/80">{card.text}</p>
+              <a
+                class="mt-6 inline-flex items-center gap-1 self-start rounded-full bg-night px-5 py-2.5 font-semibold text-sand transition-colors hover:bg-panel"
+                href={whatsappLink(card.whatsappMessage)}
+                target="_blank"
+                rel="noopener"
+              >
+                {card.linkLabel}
+                <ArrowUpRight class="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Scene>

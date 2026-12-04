@@ -60,6 +60,16 @@ export function startMotion() {
   startDayCycle();
   handleAnchors();
 
+  // Menu mobile aberto: trava a rolagem da página.
+  window.addEventListener('scroll:lock', () => {
+    lenis?.stop();
+    document.documentElement.style.overflow = 'hidden';
+  });
+  window.addEventListener('scroll:unlock', () => {
+    document.documentElement.style.overflow = '';
+    lenis?.start();
+  });
+
   // Medidas finais só depois das fontes e imagens (evita triggers deslocados).
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

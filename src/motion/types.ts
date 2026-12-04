@@ -13,7 +13,13 @@ export type SceneFolder =
   | '05-para-quem'
   | '06-cta-por-do-sol';
 
-export type LayerEffect = 'parallax' | 'rise' | 'none';
+/**
+ * parallax      GSAP, dirigido pelo scroll da cena
+ * parallax-css  CSS scroll-driven (animation-timeline: view()); GSAP só se o navegador não suportar
+ * rise / set    sol nascendo / se pondo (cena com pin)
+ * fade-in       opacidade 0 → 1 ao longo da cena (estrelas, janelas acendendo)
+ */
+export type LayerEffect = 'parallax' | 'parallax-css' | 'rise' | 'set' | 'fade-in' | 'none';
 
 /** Forma do placeholder usado quando o PNG da camada ainda não existe. */
 export type PlaceholderShape = 'sun' | 'clouds' | 'mountains' | 'hills' | 'house' | 'foliage' | 'object';
@@ -42,6 +48,13 @@ export interface ImageLayer extends BaseLayer {
   flipX?: boolean;
   /** Atributo `sizes` do <Picture>. Padrão: 100vw */
   sizes?: string;
+  /** Filtro CSS fixo (ex.: versão "apagada" da casa à noite). */
+  filter?: string;
+  /**
+   * Enquanto o PNG próprio não existe, usa a camada de outra cena com um filtro
+   * (ex.: colinas da manhã = colinas do hero mais claras). Quando o PNG chegar, ele assume.
+   */
+  fallback?: { folder: SceneFolder; image: string; filter?: string };
 }
 
 export interface CssLayer extends BaseLayer {
@@ -62,9 +75,10 @@ export interface SceneConfig {
   /** id da <section> (âncora) */
   id: string;
   folder: SceneFolder;
-  /** Altura total da seção; > 100svh cria o "pin" (palco sticky). */
+  /** Altura total da seção quando há pin (palco sticky). */
   height: string;
-  pin: boolean;
+  /** 'all' = pin sempre; 'desktop' = só ≥1024px e sem reduced-motion; false = sem pin. */
+  pin: 'all' | 'desktop' | false;
   /** Deslocamento máximo do parallax, em fração da altura da tela. */
   intensity: number;
   layers: LayerConfig[];

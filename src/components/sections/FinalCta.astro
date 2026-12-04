@@ -1,0 +1,58 @@
+---
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Scene from '../scene/Scene.astro';
+import { finalCta as scene } from '../../scenes/final-cta.scene';
+import { site } from '../../content/site';
+import { whatsappLink } from '../../lib/whatsapp';
+
+const { finalCta } = site;
+---
+
+<Scene scene={scene} class="text-sand">
+  <div class="mx-auto flex h-full max-w-7xl flex-col justify-start px-6 pt-[16svh] lg:justify-center lg:pt-0">
+    <div class="max-w-xl lg:-mt-[12svh]" data-cta-text>
+      <h2
+        class="text-3xl leading-tight font-bold drop-shadow-[0_2px_12px_rgb(11_26_51/0.45)] sm:text-5xl"
+        data-reveal="scroll"
+      >
+        {finalCta.title}
+      </h2>
+      <p class="mt-5 text-base text-sand/90 sm:text-lg">{finalCta.subtitle}</p>
+      <a
+        class="mt-8 inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-semibold text-ink shadow-[0_0_32px_rgb(255_197_61/0.45)] transition-colors hover:bg-sun-warm"
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener"
+      >
+        <MessageCircle class="size-5" aria-hidden="true" />
+        {finalCta.cta}
+      </a>
+      <p class="mt-4 text-sm text-sand/75">{finalCta.microcopy.join(' · ')}</p>
+    </div>
+  </div>
+
+  <div slot="after" class="relative mx-auto max-w-3xl px-6 pt-8 pb-28">
+    <h3 class="text-center text-2xl font-semibold">{finalCta.faqTitle}</h3>
+    <div class="mt-8 space-y-3">
+      {
+        finalCta.faq.map((item) => (
+          <details class="faq group rounded-2xl bg-sand/10 px-5 py-4 backdrop-blur-sm open:bg-sand/15">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+              {item.question}
+              <span class="text-xl text-sun transition-transform group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-sand/80">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Scene>
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

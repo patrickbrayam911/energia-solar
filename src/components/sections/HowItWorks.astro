@@ -1,0 +1,134 @@
+---
+import Zap from '@lucide/astro/icons/zap';
+import UtilityPole from '@lucide/astro/icons/utility-pole';
+import Scene from '../scene/Scene.astro';
+import SceneImage from '../scene/SceneImage.astro';
+import { howItWorks as scene, stepImages } from '../../scenes/how-it-works.scene';
+import { site } from '../../content/site';
+
+const { howItWorks } = site;
+// Ícone do placeholder enquanto a ilustração do passo não existe.
+const placeholderIcon = { inverter: Zap, grid: UtilityPole } as const;
+---
+
+<Scene scene={scene}>
+  <div class="flex h-full flex-col pt-28 pb-[38svh] lg:pb-0">
+    <header class="mx-auto w-full max-w-6xl px-6">
+      <h2 class="text-3xl font-bold sm:text-4xl" data-reveal="scroll">{howItWorks.title}</h2>
+      <p class="mt-3 text-lg">{howItWorks.subtitle}</p>
+    </header>
+
+    <!-- Desktop com movimento: trilho horizontal (4 telas). Senão: lista. -->
+    <div class="steps-viewport relative mt-10 lg:flex-1">
+      <div class="steps-track" data-steps-track>
+        <div class="energy-line steps-line" data-energy-line aria-hidden="true"></div>
+        <span class="energy-spark steps-line" data-energy-spark aria-hidden="true"></span>
+        <ol class="steps-list">
+        {
+          howItWorks.steps.map((step, i) => {
+            const image = stepImages[i]!;
+            const Icon = placeholderIcon[image as keyof typeof placeholderIcon];
+            return (
+              <li class="step" data-step>
+                <SceneImage
+                  folder={scene.folder}
+                  image={image}
+                  sizes="(min-width: 1024px) 28vw, 70vw"
+                  class="step-art"
+                  imgClass="drop-shadow-[0_18px_24px_rgb(11_26_51/0.25)]"
+                >
+                  {Icon && <Icon slot="placeholder" class="size-16 text-sun-warm" stroke-width={1.5} />}
+                </SceneImage>
+                <div class="step-text rounded-2xl bg-sand/90 p-6 shadow-sm backdrop-blur-sm">
+                  <span class="font-display text-4xl font-bold text-sun-warm">{i + 1}</span>
+                  <h3 class="mt-2 text-xl font-semibold">{step.title}</h3>
+                  <p class="mt-2 text-ink/80">{step.text}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+        </ol>
+      </div>
+    </div>
+  </div>
+</Scene>
+
+<style>
+  /* Lista (mobile, tablet e reduced-motion) */
+  .steps-list {
+    display: grid;
+    gap: 2rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .step {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+  }
+  .step-art {
+    width: min(70%, 260px);
+    margin-inline: auto;
+  }
+  .steps-line {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .steps-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Desktop com movimento: trilho horizontal dentro do palco sticky */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .steps-viewport {
+      display: flex;
+      align-items: center;
+    }
+    .steps-track {
+      position: relative;
+      width: 400vw;
+    }
+    .steps-list {
+      display: flex;
+      gap: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .step {
+      width: 100vw;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      padding-inline: max(6vw, calc((100vw - 72rem) / 2));
+      padding-bottom: 8svh;
+    }
+    .step-art {
+      width: min(100%, 380px);
+      justify-self: end;
+    }
+    .step-text {
+      max-width: 26rem;
+    }
+    .energy-line {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2svh;
+      height: 4px;
+      border-radius: 999px;
+    }
+    .energy-spark {
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: calc(2svh + 2px);
+      width: 32px;
+      height: 32px;
+      translate: -50% 50%;
+    }
+  }
+</style>
