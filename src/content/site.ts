@@ -178,11 +178,37 @@ export const site = {
     subtitle: 'Informe o valor médio da sua conta de luz e veja na hora.',
     labels: {
       bill: 'Valor médio da conta',
+      billSlider: 'Ajustar valor da conta',
       region: 'Sua região',
       profile: 'Tipo de imóvel',
     },
+    profiles: { residential: 'Residencial', commercial: 'Comercial', rural: 'Rural' },
+    perMonth: '/mês',
     resultTitle: 'Você pode economizar',
+    ratio: (pct: string) => `até ${pct} da sua conta de luz`,
+    results: {
+      savings25: 'Economia em 25 anos',
+      payback: 'Retorno do investimento',
+      system: 'Sistema estimado',
+      investment: 'Investimento estimado',
+      co2: 'CO₂ evitado',
+    },
+    system: (kwp: string, panels: number, area: string) =>
+      `${kwp} · ${panels} ${panels === 1 ? 'painel' : 'painéis'} · ${area} m²`,
+    co2: (kg: string) => `${kg} kg/ano`,
+    /** Resumo lido pelo leitor de tela (aria-live) depois que o usuário para de mexer. */
+    announce: (monthly: string, payback: string) =>
+      `Economia estimada de ${monthly} por mês, com retorno do investimento em ${payback}.`,
     cta: 'Quero esse orçamento no WhatsApp',
+    whatsappMessage: (d: { bill: string; region: string; profile: string; system: string }) =>
+      [
+        'Olá! Fiz a simulação no site da Lumen Solar:',
+        `• Conta média: ${d.bill}`,
+        `• Região: ${d.region}`,
+        `• Perfil: ${d.profile}`,
+        `• Sistema estimado: ${d.system}`,
+        'Gostaria de um orçamento.',
+      ].join('\n'),
     disclaimer: 'Simulação estimada com valores de referência. Projeto fictício de portfólio.',
   },
 

@@ -6,7 +6,9 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fases 1, 2 e 3 concluídas (04/12/2026). Próxima: **Fase 4 — Simulador** (`docs/SIMULATOR.md`).
+**Fase atual:** Fases 1–4 concluídas (04/12/2026). Próxima: **Fase 5 — Polimento e QA** (inclui o deploy).
+- Fase 4 pronta: simulador (`simulate.ts` puro + `format.ts` + `bill-scale.ts`, UI em `lib/simulator-ui.ts`),
+  11 testes Vitest; teclado conferido (Tab, setas nos grupos, Home/End no slider).
 - **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.
   O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
 - Fase 3 pronta: Header, Como funciona (trilho horizontal), Benefícios, Para quem, CTA final + FAQ.

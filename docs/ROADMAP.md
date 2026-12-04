@@ -71,10 +71,11 @@ e com as imagens reais; CLS = 0.
 ciclo do dia contínuo, sem "saltos" de cor entre seções.
 
 ## Fase 4 — Simulador
-- [ ] `src/content/simulator.ts` (constantes) + `src/lib/simulate.ts` (função pura)
-- [ ] Testes Vitest com a tabela de casos do SIMULATOR.md
-- [ ] UI: slider + input, região, perfil, resultados com `aria-live`, contagem animada
-- [ ] Botão WhatsApp com mensagem montada
+- [x] `src/content/simulator.ts` (constantes) + `src/lib/simulate.ts` (função pura) + `src/lib/format.ts`
+- [x] Testes Vitest com a tabela de casos do SIMULATOR.md (+ formatação e escala do slider)
+- [x] UI: slider (escala logarítmica) + input, região, perfil, resultados com `aria-live` (resumo após parar de mexer), contagem animada; valores iniciais calculados no build (funciona sem JS)
+- [x] Botão WhatsApp com mensagem montada
+- [x] Cena 04 com camadas (cidade + telhados); `coin-sun` aparece sozinha quando for regerada
 
 **Pronto quando:** `npm test` passa; navegação por teclado completa no simulador.
 
