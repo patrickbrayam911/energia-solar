@@ -197,3 +197,8 @@
 .stage-fade-bottom {
   mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
+
+/* Imagem com borda lateral reta (grama "cortada"): dissolve a borda esquerda. */
+.mask-fade-left {
+  mask-image: linear-gradient(to right, transparent, #000 28%);
+}

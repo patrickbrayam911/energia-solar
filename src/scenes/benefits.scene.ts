@@ -29,17 +29,16 @@ export const benefits: SceneConfig = {
       effect: 'parallax-css',
       class: 'layer-bleed bottom-0 [--sink:30%]',
     },
-    { kind: 'content', id: 'content', depth: 0 },
     {
       kind: 'image',
       id: 'farm-near',
       image: 'solar-farm-near',
       placeholder: 'foliage',
       aspect: '21/14',
-      depth: 0.3,
+      depth: 0.15,
       effect: 'parallax-css',
       sizes: '(min-width: 1024px) 55vw, 90vw',
-      class: '-right-[4%] -bottom-[2%] w-[55vw] [--sink:0%] max-lg:w-[90vw]',
+      class: 'mask-fade-left -right-[4%] -bottom-[4%] w-[55vw] max-lg:w-[90vw]',
     },
     {
       kind: 'image',
@@ -66,5 +65,7 @@ export const benefits: SceneConfig = {
       sizes: '10vw',
       class: 'right-[2%] bottom-[30%] w-[10vw]',
     },
+    // Conteúdo por último: nenhuma camada cobre os cards (a fazenda e as árvores encostavam nos números).
+    { kind: 'content', id: 'content', depth: 0 },
   ],
 };
