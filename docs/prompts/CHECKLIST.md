@@ -1,69 +1,78 @@
 # Checklist de assets
 
 Direção de arte: **render 3D suave** (ver `README.md`). Céus e sóis são **CSS** — não gerar.
-**Total a ter: 23 camadas.** Status em 03/12/2026:
+**Total a ter: 24 camadas** (contando `foreground-left`/`right` como uma). Status em 04/12/2026 (2ª rodada revisada):
 
-- ✅ **Aproveitar** — imagem da 1ª rodada serve; só precisa de recorte/ajuste (feito por script, ver abaixo)
+- ✅ **Aproveitar** — serve; só precisa de recorte/ajuste (feito por script, ver abaixo)
+- ⚠️ **Aproveitar com ressalva** — dá para usar, mas tem um problema anotado (estilo, recorte difícil etc.)
 - 🔁 **Regerar** — não serve como camada
-- ⬜ **Gerar** — ainda não gerada
 - 🎨 **CSS** — não é imagem
+
+> **Observação geral:** todas as imagens são 1024×1024. As paisagens (montanhas, colinas, cidade,
+> primeiro plano) precisam cobrir telas 21:9: o script vai cortar a faixa útil e fazer upscale;
+> se ficarem esticadas/borradas, o ideal é **outpaint para 21:9** (ou regerar já em 21:9 no gerador).
 
 ## 01-hero → `src/assets/scenes/01-hero/`
 | Camada | Status | Origem / observação |
 |---|---|---|
 | `sky` | 🎨 CSS | `hero/sky.jpg` serve só como **referência de cor** do gradiente |
 | `sun` | 🎨 CSS | radial-gradient animado |
-| `clouds.png` | ✅ Aproveitar | `hero/clouds.jpg` — nuvens de papel em fundo liso; recortar. Faixa estreita: repetir lado a lado no código |
-| `mountains.png` | ✅ Aproveitar (parcial) | `hero/mountains.jpg` — recortar a faixa inferior; precisa **outpaint** para 21:9 (ou regerar) |
-| `hills.png` | 🔁 Regerar | `hero/hills.jpg` é uma paisagem fotográfica completa |
-| `house.png` | ✅ Aproveitar ⭐ | `hero/house.jpg` — recortar fundo cinza. **Referência de estilo** |
-| `foreground-left.png` / `foreground-right.png` | ✅ Aproveitar | `hero/foreground.jpg` — fundo branco, moitas nas laterais; recortar e **dividir em 2** (cantos) |
+| `clouds.png` | ✅ Aproveitar | `hero/clouds.jpg` — nuvens de papel rosadas em fundo azul liso; recortar. Faixa estreita: repetir lado a lado no código |
+| `mountains.png` | ✅ Aproveitar | `hero/mountains.jpg` — cordilheira em camadas, encosta nas bordas; remover o céu |
+| `hills.png` | ✅ Aproveitar | `hero/hills.jpg` (**regerada**) — colinas estilizadas com luz da manhã; remover o céu |
+| `house.png` | ✅ Aproveitar ⭐ | `hero/house.jpg` — recortar fundo bege. **Referência de estilo** |
+| `foreground-left.png` / `foreground-right.png` | ✅ Aproveitar | `hero/foreground.jpg` — capim com margaridas na faixa inferior inteira; recortar e **dividir em 2** (metades esquerda/direita) |
 
 ## 02-como-funciona → `src/assets/scenes/02-como-funciona/`
+Nenhuma imagem desta cena mudou na 2ª rodada.
+
 | Camada | Status | Origem / observação |
 |---|---|---|
 | `panel.png` | ✅ Aproveitar ⭐ | `como-funciona/panel.jpg` — fundo branco; recortar |
-| `inverter.png` | 🔁 Regerar (ou editar) | tem o texto "SOLAR INVERTER" — regerar ou apagar o texto com inpaint |
+| `inverter.png` | 🔁 Regerar (ou editar) | tem o texto "SOLAR INVERTER" e estilo foto de produto — regerar ou apagar o texto com inpaint |
 | `home-interior.png` | ✅ Aproveitar | `como-funciona/home-interior.jpg` — recortar o retângulo arredondado |
-| `grid.png` | 🔁 Regerar | cena completa com céu; regerar **isolado em fundo liso** |
-| `hills-morning.png` | 🔁 Regerar | foto completa |
+| `grid.png` | 🔁 Regerar | foto realista com céu; regerar **isolado em fundo liso**, no estilo 3D suave |
+| `hills-morning.png` | 🔁 Regerar (ou derivar) | foto realista. Alternativa: **derivar de `hero/hills.jpg`** com filtro de cor no código |
 
 ## 03-beneficios → `src/assets/scenes/03-beneficios/`
-| Camada | Status |
-|---|---|
-| `clouds-noon.png` | ⬜ Gerar |
-| `solar-farm-far.png` | ⬜ Gerar |
-| `solar-farm-near.png` | ⬜ Gerar |
-| `tree-left.png` | ⬜ Gerar |
+| Camada | Status | Origem / observação |
+|---|---|---|
+| `clouds-noon.png` | ✅ Aproveitar | `beneficios/clouds-noon.jpg` — nuvens brancas de massinha em fundo laranja liso |
+| `solar-farm-far.png` | ⚠️ Aproveitar | `beneficios/solar-farm-far.jpg` — tem um **sol desenhado** no céu (o sol é CSS): sai junto com o céu no recorte. Estilo um pouco mais "flat" |
+| `solar-farm-near.png` | ⚠️ Aproveitar | `beneficios/solar-farm-near.jpg` — fileira de painéis na grama; estilo mais **realista** que o resto. Remover o céu |
+| `tree-left.png` | ✅ Aproveitar ⭐ | `beneficios/tree-left.jpg` — árvore de massinha em fundo laranja liso |
 
 ## 04-simulador → `src/assets/scenes/04-simulador/`
-| Camada | Status |
-|---|---|
-| `city-far.png` | ⬜ Gerar |
-| `rooftops.png` | ⬜ Gerar |
-| `coin-sun.png` | ⬜ Gerar |
+| Camada | Status | Origem / observação |
+|---|---|---|
+| `city-far.png` | ✅ Aproveitar | `simulador/city-far.jpg` — silhuetas de prédios na faixa inferior, encosta nas bordas; remover o céu |
+| `rooftops.png` | ⚠️ Aproveitar | `simulador/rooftops.jpg` — telhados com painéis; estilo **foto tilt-shift** (desfoque nas bordas), diferente do 3D suave. Remover o céu |
+| `coin-sun.png` | 🔁 Regerar (ou editar) | `simulador/coin-sun.jpg` — a moeda tem um **"B" que lembra Bitcoin**; trocar por um sol ou "R$" (inpaint). O brilho e o reflexo atrapalham o recorte: o halo pode ser CSS |
 
 ## 05-para-quem → `src/assets/scenes/05-para-quem/`
-| Camada | Status |
-|---|---|
-| `residential.png` | ⬜ Gerar (anexar `house.jpg` como referência) |
-| `commercial.png` | ⬜ Gerar |
-| `rural.png` | ⬜ Gerar |
+São ilustrações de card: o fundo pode ser mantido dentro do card ou removido.
+
+| Camada | Status | Origem / observação |
+|---|---|---|
+| `residential.png` | ✅ Aproveitar | `para-quem/residential.jpg` — casa isométrica com carros e sol laranja atrás. Não é a mesma casa do hero (aceitável num card) |
+| `commercial.png` | ✅ Aproveitar | `para-quem/commercial.jpg` — loja isométrica com disco laranja atrás |
+| `rural.png` | ✅ Aproveitar | `para-quem/rural.jpg` — fazenda em base redonda, sem disco atrás (inconsistente com as outras duas; ok se o fundo for removido) |
 
 ## 06-cta-por-do-sol → `src/assets/scenes/06-cta-por-do-sol/`
-| Camada | Status |
-|---|---|
-| `sky` / `sun-setting` | 🎨 CSS |
-| `mountains-dusk.png` | ⬜ Gerar (ou derivar de `mountains.png` com filtro de cor no código) |
-| `hills-dusk.png` | ⬜ Gerar (ou derivar de `hills.png` com filtro) |
-| `house-night.png` | ⬜ Gerar (anexar `house.jpg` como referência — mesma casa!) |
-| `foreground-dusk.png` | ⬜ Gerar (ou derivar de `foreground-*` escurecido) |
+| Camada | Status | Origem / observação |
+|---|---|---|
+| `sky` / `sun-setting` | 🎨 CSS | — |
+| `mountains-dusk.png` | ✅ Aproveitar | `cta-por-do-sol/mountains-dusk.jpg` — camadas azuladas; remover o céu. **Descartar `mountains-dusk1.jpg`** (tem sol e nuvens) |
+| `hills-dusk.png` | ✅ Aproveitar | `cta-por-do-sol/hills-dusk.jpg` — colinas com luz dourada; remover o céu |
+| `house-night.png` | ✅ Aproveitar ⭐ | `cta-por-do-sol/house-night.jpg` — janelas acesas. As janelas da frente diferem um pouco da `house.jpg` do hero |
+| `foreground-dusk.png` | ⚠️ Aproveitar (ou derivar) | `cta-por-do-sol/foreground-dusk.jpg` — capim escuro em fundo escuro com brilho laranja e vaga-lumes: **recorte difícil**. Plano B: derivar de `foreground-*` escurecido no código (os vaga-lumes podem ser CSS) |
 
-**Resumo:** 6 aproveitáveis · 4 regerar · 13 novas (3 delas podem ser derivadas por filtro CSS).
+**Resumo:** 16 ✅ · 4 ⚠️ · 4 🔁 (`inverter`, `grid`, `hills-morning`, `coin-sun`) — duas delas
+(`hills-morning`, `inverter`) têm saída sem regerar (filtro / inpaint).
 
-## Pipeline de recorte (para os ✅)
+## Pipeline de recorte (para os ✅ e ⚠️)
 
-Feito pelo agente na Fase 1/2 com script (`scripts/process-assets.py`, `rembg` + Pillow):
+Feito pelo agente na Fase 2 com script (`scripts/process-assets.py`, `rembg` + Pillow):
 JPG da pasta `docs/prompts/<cena>/` → remove fundo → corta margens → upscale se < 1500px →
 PNG em `src/assets/scenes/<cena>/<nome>.png`. Os originais continuam em `docs/prompts/`.
 

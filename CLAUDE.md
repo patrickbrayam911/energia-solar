@@ -11,10 +11,10 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 - Usuário está **gerando as imagens com IA** em paralelo, usando `docs/prompts/`. Ver quais já existem:
   `ls src/assets/scenes/*/` ou o `docs/prompts/CHECKLIST.md`.
 - **Direção de arte DECIDIDA (03/12/2026): render 3D suave** (substitui vetor flat). Céus e sóis = CSS.
-- **1ª rodada de imagens** (JPGs 1024×1024 em `docs/prompts/hero/` e `docs/prompts/como-funciona/`, junto
-  com os prompts dessas cenas). Status de cada uma em `docs/prompts/CHECKLIST.md`:
-  6 aproveitáveis após recorte (`house`, `panel`, `home-interior`, `clouds`, `foreground` → dividir em
-  left/right, `mountains` parcial), 4 a regerar (`hills`, `hills-morning`, `grid`, `inverter` — tem texto).
+- **2ª rodada de imagens (04/12/2026)**: todas as 6 cenas têm JPGs 1024×1024 em `docs/prompts/<cena>/`
+  (pastas: `hero`, `como-funciona`, `beneficios`, `simulador`, `para-quem`, `cta-por-do-sol`), junto com
+  o `.md` de prompts de cada cena. Revisão em `docs/prompts/CHECKLIST.md`: 16 ✅ · 4 ⚠️ · 4 🔁
+  (a regerar: `inverter` — tem texto, `grid`, `hills-morning`, `coin-sun` — "B" de Bitcoin).
 - **Recorte é tarefa do agente** (Fase 2): `scripts/process-assets.py` com `rembg` + Pillow, de
   `docs/prompts/<cena>/*.jpg` → `src/assets/scenes/<cena>/<nome>.png`. Não apagar os JPGs originais.
 - Repositório no GitHub **ainda não existe** — será criado no início da Fase 1. Git local já iniciado.
