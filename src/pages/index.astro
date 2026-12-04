@@ -1,0 +1,145 @@
+---
+/*
+ * Fase 1: as 6 seções com o texto e as âncoras, sem parallax.
+ * Cada <section> vira um componente em src/components/sections/ nas Fases 2–4.
+ */
+import Base from '../layouts/Base.astro';
+import Footer from '../components/ui/Footer.astro';
+import { site } from '../content/site';
+import { url } from '../lib/url';
+import { whatsappLink } from '../lib/whatsapp';
+
+const { hero, howItWorks, benefits, simulator, audience, finalCta } = site;
+const nf = new Intl.NumberFormat('pt-BR');
+---
+
+<Base>
+  <main>
+    <section id={hero.id} class="flex min-h-svh items-center bg-gradient-to-b from-[#2B2D5C] to-dawn text-sand">
+      <div class="mx-auto max-w-4xl px-6 py-24 text-center">
+        <p class="text-sm font-semibold tracking-widest text-sun uppercase">{hero.eyebrow}</p>
+        <h1 class="mt-4 text-4xl font-bold sm:text-6xl">{hero.title}</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-sand/90">{hero.subtitle}</p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a class="rounded-full bg-sun px-7 py-3 font-semibold text-ink hover:bg-sun-warm" href={url(hero.primaryCta.href)}>
+            {hero.primaryCta.label}
+          </a>
+          <a class="rounded-full border border-sand/60 px-7 py-3 font-semibold hover:bg-sand/10" href={url(hero.secondaryCta.href)}>
+            {hero.secondaryCta.label}
+          </a>
+        </div>
+        <ul class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-sand/80">
+          {hero.socialProof.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mt-16 text-sm text-sand/70">{hero.scrollHint}</p>
+      </div>
+    </section>
+
+    <section id={howItWorks.id} class="bg-gradient-to-b from-sky to-[#FDE7B0] py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-3xl font-bold sm:text-4xl">{howItWorks.title}</h2>
+        <p class="mt-3 text-lg">{howItWorks.subtitle}</p>
+        <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            howItWorks.steps.map((step, i) => (
+              <li class="rounded-2xl bg-sand/90 p-6">
+                <span class="font-display text-3xl font-bold text-sun-warm">{i + 1}</span>
+                <h3 class="mt-2 text-lg font-semibold">{step.title}</h3>
+                <p class="mt-2 text-ink/80">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id={benefits.id} class="bg-gradient-to-b from-[#4FA9E8] to-[#CDEBFA] py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-3xl font-bold sm:text-4xl">{benefits.title}</h2>
+        <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            benefits.cards.map((card) => (
+              <li class="rounded-2xl bg-sand/90 p-6">
+                <h3 class="text-lg font-semibold">{card.title}</h3>
+                <p class="mt-2 text-ink/80">{card.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <dl class="mt-12 grid gap-6 text-center sm:grid-cols-3">
+          {
+            benefits.stats.map((stat) => (
+              <div>
+                <dt class="sr-only">{stat.label}</dt>
+                <dd class="font-display text-4xl font-bold text-panel">{`${stat.prefix ?? ''}${nf.format(stat.value)}${stat.suffix ?? ''}`}</dd>
+                <dd class="mt-1">{stat.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id={simulator.id} class="bg-gradient-to-b from-[#F2A65A] to-[#FBD38D] py-24">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl">{simulator.title}</h2>
+        <p class="mt-3 text-lg">{simulator.subtitle}</p>
+        <!-- O formulário do simulador entra na Fase 4 (docs/SIMULATOR.md) -->
+        <p class="mt-8 text-sm text-ink/70">{simulator.disclaimer}</p>
+      </div>
+    </section>
+
+    <section id={audience.id} class="bg-gradient-to-b from-[#FBD38D] to-dawn py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-3xl font-bold sm:text-4xl">{audience.title}</h2>
+        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          {
+            audience.cards.map((card) => (
+              <li class="flex flex-col rounded-2xl bg-sand/90 p-6">
+                <h3 class="text-xl font-semibold">{card.title}</h3>
+                <p class="mt-2 flex-1 text-ink/80">{card.text}</p>
+                <a
+                  class="mt-6 font-semibold text-panel underline underline-offset-4 hover:text-leaf-dark"
+                  href={whatsappLink(card.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {card.linkLabel}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id={finalCta.id} class="bg-gradient-to-b from-[#3B2A5C] to-night py-24 text-sand">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl">{finalCta.title}</h2>
+        <p class="mt-4 text-lg text-sand/90">{finalCta.subtitle}</p>
+        <a
+          class="mt-10 inline-block rounded-full bg-sun px-8 py-4 font-semibold text-ink hover:bg-sun-warm"
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener"
+        >
+          {finalCta.cta}
+        </a>
+        <p class="mt-4 text-sm text-sand/70">{finalCta.microcopy.join(' · ')}</p>
+
+        <h3 class="mt-20 text-2xl font-semibold">{finalCta.faqTitle}</h3>
+        <div class="mt-6 space-y-3 text-left">
+          {
+            finalCta.faq.map((item) => (
+              <details class="rounded-xl bg-sand/10 p-5">
+                <summary class="cursor-pointer font-semibold">{item.question}</summary>
+                <p class="mt-3 text-sand/80">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

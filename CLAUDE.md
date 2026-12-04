@@ -6,7 +6,13 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fase 0 concluída (só planejamento, **nenhum código ainda**). Próxima: **Fase 1 — Fundação**.
+**Fase atual:** Fase 1 — Fundação **quase concluída** (04/12/2026). Código pronto: Astro 5.18 + TS strict,
+Tailwind v4 (tokens em `src/styles/tokens.css` via `@theme`), Sora/Inter (Fontsource), `src/content/site.ts`,
+`Base.astro`, `index.astro` com as 6 seções (estáticas, sem parallax), `Footer.astro`, helpers `url()`/`whatsappLink()`,
+Vitest, workflow de deploy. **Falta:** o usuário ativar o Pages (Settings → Pages → Source: GitHub Actions) e
+conferir o site no ar. Próxima: **Fase 2 — Motor de parallax**.
+- `package.json` tem `overrides.vite: ^6` (Astro 5 usa Vite 6; Tailwind/Vitest puxavam Vite 7 e quebravam o `astro check`).
+- `npm run build` roda `astro check` antes do build.
 
 - Usuário está **gerando as imagens com IA** em paralelo, usando `docs/prompts/`. Ver quais já existem:
   `ls src/assets/scenes/*/` ou o `docs/prompts/CHECKLIST.md`.

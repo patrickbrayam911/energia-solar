@@ -1,0 +1,33 @@
+/*
+ * Design tokens (ARCHITECTURE.md §6) — mesma paleta dos prompts de imagem.
+ * `@theme` gera as utilities do Tailwind (bg-sun, text-ink, font-display…)
+ * e as variáveis --color-* / --font-*. Os aliases curtos (--ink, --sun…) ficam no :root.
+ */
+@theme {
+  --color-ink: #0f172a;
+  --color-night: #0b1a33;
+  --color-sun: #ffc53d;
+  --color-sun-warm: #f59e0b;
+  --color-dawn: #f59e6b;
+  --color-panel: #1e3a8a;
+  --color-sky: #7cc4f2;
+  --color-leaf: #2f9e6e;
+  --color-leaf-dark: #1c5d47;
+  --color-sand: #f6eedf;
+
+  --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --ink: var(--color-ink);
+  --night: var(--color-night);
+  --sun: var(--color-sun);
+  --sun-warm: var(--color-sun-warm);
+  --dawn: var(--color-dawn);
+  --panel: var(--color-panel);
+  --sky: var(--color-sky);
+  --leaf: var(--color-leaf);
+  --leaf-dark: var(--color-leaf-dark);
+  --sand: var(--color-sand);
+}

@@ -1,0 +1,34 @@
+---
+import { site } from '../../content/site';
+import { url } from '../../lib/url';
+import { whatsappLink } from '../../lib/whatsapp';
+
+const { brand, header, footer } = site;
+---
+
+<footer class="bg-night text-sand">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-display text-xl font-semibold">{brand.name}</p>
+      <p class="mt-2 text-sand/70">{brand.slogan}</p>
+    </div>
+    <nav aria-label={footer.columns.nav}>
+      <h2 class="font-semibold text-sun">{footer.columns.nav}</h2>
+      <ul class="mt-3 space-y-2">
+        {header.nav.map((link) => <li><a class="hover:text-sun" href={url(link.href)}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-semibold text-sun">{footer.columns.contact}</h2>
+      <ul class="mt-3 space-y-2">
+        <li><a class="hover:text-sun" href={whatsappLink()} target="_blank" rel="noopener">{footer.whatsappLabel}</a></li>
+        <li><a class="hover:text-sun" href={`mailto:${footer.email}`}>{footer.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-semibold text-sun">{footer.columns.hours}</h2>
+      <p class="mt-3">{footer.hours}</p>
+    </div>
+  </div>
+  <p class="border-t border-sand/10 px-6 py-6 text-center text-sm text-sand/60">{footer.legal}</p>
+</footer>

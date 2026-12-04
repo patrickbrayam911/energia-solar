@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { site } from '../content/site';
+import { url } from '../lib/url';
+
+const { meta } = site;
+const canonical = new URL(url(), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content={meta.themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={meta.locale} />
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <!-- og:image entra na Fase 6, junto com public/og-image.jpg -->
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
