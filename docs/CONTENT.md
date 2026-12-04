@@ -100,4 +100,4 @@ Cada link abre o WhatsApp com mensagem: "Olá! Quero saber sobre energia solar p
 
 - Logo + slogan
 - Colunas: **Navegação** (âncoras) · **Contato** (WhatsApp, contato@lumensolar.exemplo) · **Horário** (Seg–Sex, 8h–18h)
-- Linha final: © 2026 Lumen Solar — **marca fictícia, projeto de portfólio** por {Seu nome} · Ilustrações geradas com IA
+- Linha final: © 2026 Lumen Solar — **marca fictícia, projeto de portfólio** por Patrick Borges · Ilustrações geradas com IA

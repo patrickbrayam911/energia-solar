@@ -15,11 +15,13 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
   (pastas: `hero`, `como-funciona`, `beneficios`, `simulador`, `para-quem`, `cta-por-do-sol`), junto com
   o `.md` de prompts de cada cena. Revisão em `docs/prompts/CHECKLIST.md`: 16 ✅ · 4 ⚠️ · 4 🔁
   (a regerar: `inverter` — tem texto, `grid`, `hills-morning`, `coin-sun` — "B" de Bitcoin).
+  Prompts prontos da 3ª rodada em `docs/prompts/REGERAR.md` — usuário está gerando.
 - **Recorte é tarefa do agente** (Fase 2): `scripts/process-assets.py` com `rembg` + Pillow, de
   `docs/prompts/<cena>/*.jpg` → `src/assets/scenes/<cena>/<nome>.png`. Não apagar os JPGs originais.
-- Repositório no GitHub **ainda não existe** — será criado no início da Fase 1. Git local já iniciado.
-- **Pendências a perguntar ao usuário no início da Fase 1:** usuário do GitHub (provável `patrickbrayan911`,
-  confirmar) e nome para o crédito no rodapé (`{Seu nome}` em `docs/CONTENT.md`).
+- **Repositório: `https://github.com/patrickbrayam911/energia-solar`** (remote `origin`). O nome do repo define o `base` (`/energia-solar`); a pasta local continua `site-paralax`.
+- **Usuário do GitHub: `patrickbrayam911`** (com **m**; confirmado em 04/12/2026) → site em
+  `https://patrickbrayam911.github.io/energia-solar/`.
+- **Crédito no rodapé: Patrick Borges** (confirmado em 04/12/2026).
 
 _Ao fim de cada sessão: atualize esta seção e os checkboxes de `docs/ROADMAP.md`._
 
@@ -37,7 +39,7 @@ _Ao fim de cada sessão: atualize esta seção e os checkboxes de `docs/ROADMAP.
 - Camadas de imagem em **render 3D suave**, recortadas em PNG (sem WebGL) · céu e sol em CSS · sem CMS · sem backend
 - Contato **só por WhatsApp** (`wa.me`), número fictício `5500000000000`
 - Simulador em **TS puro** (sem React/Preact)
-- `base: '/site-paralax'` · saída estática
+- `base: '/energia-solar'` · saída estática
 
 ## Regras do projeto
 

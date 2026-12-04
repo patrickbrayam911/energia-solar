@@ -1,6 +1,6 @@
 # Prompts de IA — Camadas do Parallax
 
-Cada arquivo `NN-cena.md` (o do Hero está em `hero/01-hero.md`) lista as camadas daquela cena: **nome do arquivo final**, **onde salvar**,
+Cada pasta de cena (`hero/`, `como-funciona/`, `beneficios/`, `simulador/`, `para-quem/`, `cta-por-do-sol/`) tem um `NN-cena.md` que lista as camadas daquela cena: **nome do arquivo final**, **onde salvar**,
 **proporção** e o **prompt** (em inglês, pois os geradores respondem melhor).
 
 ## Ordem recomendada
@@ -76,6 +76,7 @@ Use **exatamente** os nomes de arquivo indicados — o código das cenas vai imp
 ## Checklist geral
 
 Veja [`CHECKLIST.md`](./CHECKLIST.md) — marque cada camada conforme for gerando.
+O que falta regerar (com prompts prontos): [`REGERAR.md`](./REGERAR.md).
 
 ## Configuração no Leonardo.ai (ferramenta usada pelo usuário)
 

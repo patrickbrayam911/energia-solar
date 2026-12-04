@@ -24,18 +24,19 @@ As imagens estão sendo geradas em paralelo. O código precisa funcionar com qua
 - [x] `CLAUDE.md` + `git init` local
 
 ## Fase 1 — Fundação
-- [ ] Confirmar com o usuário: usuário do GitHub (provável `patrickbrayan911`) e nome para o rodapé
-- [ ] Criar repositório `site-paralax` no GitHub (usuário cria ou `gh repo create`), adicionar remote
+- [x] Confirmar usuário do GitHub: `patrickbrayam911`
+- [x] Nome para o rodapé: Patrick Borges
+- [x] Criar repositório no GitHub: `patrickbrayam911/energia-solar`, remote `origin` adicionado
 - [ ] Scaffold Astro 5 + TypeScript strict **na raiz atual** (sem apagar `docs/`, `src/assets/`, `CLAUDE.md`)
 - [ ] Tailwind v4 (`@tailwindcss/vite`), `src/styles/tokens.css` com os tokens do ARCHITECTURE §6
 - [ ] Fontes Sora + Inter via Fontsource
-- [ ] `astro.config.mjs` com `site` e `base: '/site-paralax'`
+- [ ] `astro.config.mjs` com `site` e `base: '/energia-solar'`
 - [ ] `Base.astro` (meta/SEO do CONTENT.md, `lang="pt-BR"`), `index.astro` com as 6 `<section>` vazias + âncoras
 - [ ] `src/content/site.ts` com todo o texto do CONTENT.md
 - [ ] `.github/workflows/deploy.yml` (withastro/action) e Pages configurado
 - [ ] Vitest instalado
 
-**Pronto quando:** `npm run build` passa; site publicado em `https://<usuario>.github.io/site-paralax/`
+**Pronto quando:** `npm run build` passa; site publicado em `https://patrickbrayam911.github.io/energia-solar/`
 mostrando as 6 seções com texto; links de âncora funcionam com o `base`.
 
 ## Fase 2 — Motor de parallax
