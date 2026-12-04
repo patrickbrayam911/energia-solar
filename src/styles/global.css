@@ -2,10 +2,19 @@
 @import '@fontsource-variable/sora';
 @import '@fontsource-variable/inter';
 @import './tokens.css';
+@import './scene.css';
 
 @layer base {
   html {
+    background: var(--night);
     scroll-behavior: smooth;
+  }
+
+  /* Lenis cuida da rolagem suave; reduced-motion: rolagem nativa sem animação. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+    scroll-behavior: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -15,7 +24,7 @@
   }
 
   body {
-    @apply bg-sand font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
   }
 
   h1,

@@ -1,8 +1,10 @@
 name: Deploy no GitHub Pages
 
+# Deploy só manual até o site ficar completo (decisão do usuário, 04/12/2026).
+# Na Fase 6, reativar o trigger de push:
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

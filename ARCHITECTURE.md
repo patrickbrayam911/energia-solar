@@ -110,6 +110,16 @@ MotionProvider (1x no Base.astro)
 Regras: animar só `transform`/`opacity`; `will-change` só durante animação ativa;
 `ScrollTrigger.refresh()` após `document.fonts.ready` e load das imagens.
 
+Decisões de implementação (Fase 2):
+- **Pin = palco `position: sticky`** dentro de uma `<section>` alta (ex.: 150svh); o ScrollTrigger só
+  mede o progresso (`start: 'top top'`, `end: 'bottom bottom'`). Sem `pin` do GSAP: sem pin-spacer, sem saltos.
+- **Parallax em cena com pin = "a câmera sobe"**: `y = progresso × (depth + 1) × intensidade × altura da tela`
+  — céu parado, primeiro plano desce mais rápido. Sem pin: `y` vai de `+depth×I` a `-depth×I`.
+- **Cada camada tem 2 caixas**: a externa posiciona (pode usar `translate`/`scale` do CSS, ex.: `.layer-bleed`,
+  `--sink`); a interna (`[data-layer]`) é a animada — o GSAP reescreve o transform e apagaria o posicionamento.
+- **Céu**: 6 degradês fixos empilhados (`.sky > div`), crossfade só por opacidade em `day-cycle.ts`.
+- As configs de cena só existem no build; no navegador o motor lê `data-depth` / `data-effect` das camadas.
+
 ---
 
 ## 5. Estrutura de pastas

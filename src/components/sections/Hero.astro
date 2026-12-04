@@ -1,0 +1,52 @@
+---
+import Scene from '../scene/Scene.astro';
+import { hero as scene } from '../../scenes/hero.scene';
+import { site } from '../../content/site';
+import { url } from '../../lib/url';
+
+const { hero } = site;
+---
+
+<Scene scene={scene} priority>
+  <div
+    class="mx-auto flex h-full max-w-7xl flex-col justify-start px-6 pt-[14svh] text-sand lg:justify-center lg:pt-0"
+    data-hero-text
+  >
+    <div class="max-w-xl lg:-mt-[10svh]">
+      <p class="text-xs font-semibold tracking-widest text-sun uppercase sm:text-sm" data-reveal="item">
+        {hero.eyebrow}
+      </p>
+      <h1
+        class="mt-4 text-4xl leading-[1.05] font-bold drop-shadow-[0_2px_12px_rgb(11_26_51/0.35)] sm:text-6xl"
+        data-reveal="title"
+      >
+        {hero.title}
+      </h1>
+      <p class="mt-6 max-w-lg text-base text-sand/90 sm:text-lg" data-reveal="item">{hero.subtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal="item">
+        <a
+          class="pointer-events-auto rounded-full bg-sun px-6 py-3 font-semibold text-ink transition-colors hover:bg-sun-warm"
+          href={url(hero.primaryCta.href)}
+        >
+          {hero.primaryCta.label}
+        </a>
+        <a
+          class="pointer-events-auto rounded-full border border-sand/60 px-6 py-3 font-semibold transition-colors hover:bg-sand/10"
+          href={url(hero.secondaryCta.href)}
+        >
+          {hero.secondaryCta.label}
+        </a>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-1 text-sm text-sand/85" data-reveal="item">
+        {hero.socialProof.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <p
+    class="absolute inset-x-0 bottom-6 text-center text-sm font-medium text-sand/90 drop-shadow"
+    data-scroll-hint
+  >
+    {hero.scrollHint} ↓
+  </p>
+</Scene>

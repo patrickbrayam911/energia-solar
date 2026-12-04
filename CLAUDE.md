@@ -6,17 +6,16 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fase 1 — Fundação **quase concluída** (04/12/2026). Código pronto: Astro 5.18 + TS strict,
-Tailwind v4 (tokens em `src/styles/tokens.css` via `@theme`), Sora/Inter (Fontsource), `src/content/site.ts`,
-`Base.astro`, `index.astro` com as 6 seções (estáticas, sem parallax), `Footer.astro`, helpers `url()`/`whatsappLink()`,
-Vitest, workflow de deploy. **Falta:** o usuário ativar o Pages (Settings → Pages → Source: GitHub Actions) e
-conferir o site no ar. Próxima: **Fase 2 — Motor de parallax**.
+**Fase atual:** Fases 1 e 2 concluídas (04/12/2026). Próxima: **Fase 3 — Cenas 2, 3, 5, 6**.
+- **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.
+  O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
+- Fase 2 pronta: motor (Lenis + GSAP/ScrollTrigger/SplitText), `Scene`/`Layer`, placeholders + overlay dev,
+  `assets:check`, ciclo do dia (céu com crossfade), Hero completo. Decisões de implementação em ARCHITECTURE §4.
+- Recorte: `npm run assets:process [-- 01-hero/house]` (venv `.venv/` com rembg, OpenCV, Pillow). Hero OK;
+  as outras cenas precisam de ajuste por imagem na Fase 3 (lista no comentário do MANIFEST do script).
+- Conferência visual: `node scripts/screenshot.mjs <prefixo> 1440 900 no-preference 0 0.5 …` (dev server rodando).
 - `package.json` tem `overrides.vite: ^6` (Astro 5 usa Vite 6; Tailwind/Vitest puxavam Vite 7 e quebravam o `astro check`).
 - `npm run build` roda `astro check` antes do build.
-
-- Usuário está **gerando as imagens com IA** em paralelo, usando `docs/prompts/`. Ver quais já existem:
-  `ls src/assets/scenes/*/` ou o `docs/prompts/CHECKLIST.md`.
-- **Direção de arte DECIDIDA (03/12/2026): render 3D suave** (substitui vetor flat). Céus e sóis = CSS.
 - **2ª rodada de imagens (04/12/2026)**: todas as 6 cenas têm JPGs 1024×1024 em `docs/prompts/<cena>/`
   (pastas: `hero`, `como-funciona`, `beneficios`, `simulador`, `para-quem`, `cta-por-do-sol`), junto com
   o `.md` de prompts de cada cena. Revisão em `docs/prompts/CHECKLIST.md`: 16 ✅ · 4 ⚠️ · 4 🔁

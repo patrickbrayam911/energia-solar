@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../content/site';
 import { url } from '../lib/url';
+import MissingAssets from '../components/dev/MissingAssets.astro';
 
 const { meta } = site;
 const canonical = new URL(url(), Astro.site).href;
@@ -26,8 +27,25 @@ const canonical = new URL(url(), Astro.site).href;
     <meta property="og:url" content={canonical} />
     <!-- og:image entra na Fase 6, junto com public/og-image.jpg -->
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Antes da pintura: marca que o JS vai animar a entrada (evita "piscar" o texto). -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
   </head>
   <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-dawn" data-day="0"></div>
+      <div class="sky-morning" data-day="0.25"></div>
+      <div class="sky-noon" data-day="0.5"></div>
+      <div class="sky-afternoon" data-day="0.72"></div>
+      <div class="sky-sunset" data-day="0.86"></div>
+      <div class="sky-night" data-day="1"></div>
+    </div>
     <slot />
+    <MissingAssets />
+    <script>
+      import '../motion/main';
+    </script>
   </body>
 </html>

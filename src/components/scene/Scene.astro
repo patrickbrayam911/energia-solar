@@ -1,0 +1,35 @@
+---
+import Layer from './Layer.astro';
+import type { SceneConfig } from '../../motion/types';
+
+interface Props {
+  scene: SceneConfig;
+  priority?: boolean;
+  class?: string;
+}
+
+const { scene, priority = false, class: className } = Astro.props;
+---
+
+<section
+  id={scene.id}
+  class:list={['scene relative', className]}
+  style={scene.pin ? `height:${scene.height}` : undefined}
+  data-scene={scene.id}
+  data-pin={scene.pin ? '' : undefined}
+  data-intensity={scene.intensity}
+>
+  <div class:list={['scene-stage relative overflow-hidden', scene.pin && 'sticky top-0 h-svh']}>
+    {
+      scene.layers.map((layer, i) =>
+        layer.kind === 'content' ? (
+          <div class="scene-content relative h-full" style={`z-index:${i + 1}`} data-content>
+            <slot />
+          </div>
+        ) : (
+          <Layer layer={layer} folder={scene.folder} priority={priority} z={i + 1} />
+        ),
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+// Só em `npm run dev`: lista as camadas que ainda são placeholder.
+import { missingLayers } from '../../lib/assets';
+import { scenes } from '../../scenes';
+
+const missing = import.meta.env.DEV ? missingLayers(scenes) : [];
+---
+
+{
+  missing.length > 0 && (
+    <details class="fixed bottom-3 left-3 z-50 max-w-xs rounded-lg bg-ink/85 px-3 py-2 font-mono text-xs text-sand shadow-lg">
+      <summary class="cursor-pointer">⚠ {missing.length} camada(s) com placeholder</summary>
+      <ul class="mt-2 space-y-1">
+        {missing.map((file) => <li>{file}</li>)}
+      </ul>
+    </details>
+  )
+}

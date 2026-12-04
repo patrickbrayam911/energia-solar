@@ -1,41 +1,23 @@
 ---
 /*
- * Fase 1: as 6 seções com o texto e as âncoras, sem parallax.
- * Cada <section> vira um componente em src/components/sections/ nas Fases 2–4.
+ * Hero já é uma cena com camadas (Fase 2). As demais seções viram cenas na Fase 3;
+ * por enquanto ficam sobre o céu global do ciclo do dia (sem fundo próprio).
  */
 import Base from '../layouts/Base.astro';
 import Footer from '../components/ui/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
 import { site } from '../content/site';
-import { url } from '../lib/url';
 import { whatsappLink } from '../lib/whatsapp';
 
-const { hero, howItWorks, benefits, simulator, audience, finalCta } = site;
+const { howItWorks, benefits, simulator, audience, finalCta } = site;
 const nf = new Intl.NumberFormat('pt-BR');
 ---
 
 <Base>
   <main>
-    <section id={hero.id} class="flex min-h-svh items-center bg-gradient-to-b from-[#2B2D5C] to-dawn text-sand">
-      <div class="mx-auto max-w-4xl px-6 py-24 text-center">
-        <p class="text-sm font-semibold tracking-widest text-sun uppercase">{hero.eyebrow}</p>
-        <h1 class="mt-4 text-4xl font-bold sm:text-6xl">{hero.title}</h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-sand/90">{hero.subtitle}</p>
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a class="rounded-full bg-sun px-7 py-3 font-semibold text-ink hover:bg-sun-warm" href={url(hero.primaryCta.href)}>
-            {hero.primaryCta.label}
-          </a>
-          <a class="rounded-full border border-sand/60 px-7 py-3 font-semibold hover:bg-sand/10" href={url(hero.secondaryCta.href)}>
-            {hero.secondaryCta.label}
-          </a>
-        </div>
-        <ul class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-sand/80">
-          {hero.socialProof.map((item) => <li>{item}</li>)}
-        </ul>
-        <p class="mt-16 text-sm text-sand/70">{hero.scrollHint}</p>
-      </div>
-    </section>
+    <Hero />
 
-    <section id={howItWorks.id} class="bg-gradient-to-b from-sky to-[#FDE7B0] py-24">
+    <section id={howItWorks.id} class="py-24">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-3xl font-bold sm:text-4xl">{howItWorks.title}</h2>
         <p class="mt-3 text-lg">{howItWorks.subtitle}</p>
@@ -53,7 +35,7 @@ const nf = new Intl.NumberFormat('pt-BR');
       </div>
     </section>
 
-    <section id={benefits.id} class="bg-gradient-to-b from-[#4FA9E8] to-[#CDEBFA] py-24">
+    <section id={benefits.id} class="py-24">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-3xl font-bold sm:text-4xl">{benefits.title}</h2>
         <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -80,7 +62,7 @@ const nf = new Intl.NumberFormat('pt-BR');
       </div>
     </section>
 
-    <section id={simulator.id} class="bg-gradient-to-b from-[#F2A65A] to-[#FBD38D] py-24">
+    <section id={simulator.id} class="py-24">
       <div class="mx-auto max-w-3xl px-6 text-center">
         <h2 class="text-3xl font-bold sm:text-4xl">{simulator.title}</h2>
         <p class="mt-3 text-lg">{simulator.subtitle}</p>
@@ -89,7 +71,7 @@ const nf = new Intl.NumberFormat('pt-BR');
       </div>
     </section>
 
-    <section id={audience.id} class="bg-gradient-to-b from-[#FBD38D] to-dawn py-24">
+    <section id={audience.id} class="py-24">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-3xl font-bold sm:text-4xl">{audience.title}</h2>
         <ul class="mt-12 grid gap-6 md:grid-cols-3">
@@ -113,7 +95,7 @@ const nf = new Intl.NumberFormat('pt-BR');
       </div>
     </section>
 
-    <section id={finalCta.id} class="bg-gradient-to-b from-[#3B2A5C] to-night py-24 text-sand">
+    <section id={finalCta.id} class="py-24 text-sand">
       <div class="mx-auto max-w-3xl px-6 text-center">
         <h2 class="text-3xl font-bold sm:text-4xl">{finalCta.title}</h2>
         <p class="mt-4 text-lg text-sand/90">{finalCta.subtitle}</p>

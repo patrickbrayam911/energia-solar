@@ -34,22 +34,25 @@ As imagens estão sendo geradas em paralelo. O código precisa funcionar com qua
 - [x] `Base.astro` (meta/SEO do CONTENT.md, `lang="pt-BR"`), `index.astro` com as 6 `<section>` vazias + âncoras
 - [x] `src/content/site.ts` com todo o texto do CONTENT.md
 - [x] `.github/workflows/deploy.yml` (withastro/action)
-- [ ] Pages configurado (usuário: Settings → Pages → Source: GitHub Actions) e site no ar
+- [ ] ~~Pages configurado e site no ar~~ → **adiado para a Fase 6** (usuário quer o site completo antes do deploy)
 - [x] Vitest instalado
 
 **Pronto quando:** `npm run build` passa; site publicado em `https://patrickbrayam911.github.io/energia-solar/`
 mostrando as 6 seções com texto; links de âncora funcionam com o `base`.
 
 ## Fase 2 — Motor de parallax
-- [ ] `src/motion/types.ts` (`SceneConfig`, `LayerConfig`)
-- [ ] `scripts/process-assets.py` (rembg + Pillow): recortar os ✅ do CHECKLIST para `src/assets/scenes/`
-- [ ] `src/lib/assets.ts` + placeholders + overlay dev + `assets:check`
-- [ ] `Scene.astro` / `Layer.astro` (usa `<Picture>` com AVIF/WebP, `aria-hidden`, dimensões reservadas)
-- [ ] `motion/provider.ts`: Lenis ↔ gsap.ticker, `gsap.matchMedia` (desktop / mobile / reduce)
-- [ ] `motion/registry.ts`: init lazy por IntersectionObserver, `destroy()`
-- [ ] `motion/day-cycle.ts`: `--day` 0→1 no `:root`, gradiente do céu com `@property`
-- [ ] Efeitos: `parallax`, `rise` (sol), `splitReveal` (títulos)
-- [ ] Hero completo (`scenes/hero.scene.ts`) com pin 150vh
+- [x] `src/motion/types.ts` (`SceneConfig`, `LayerConfig`)
+- [x] `scripts/process-assets.py` (flood fill / chave de céu com OpenCV; rembg como opção): Hero recortado.
+  Demais cenas: ajustar o método por imagem na Fase 3 (ver comentário no MANIFEST)
+- [x] `src/lib/assets.ts` + placeholders + overlay dev + `assets:check`
+- [x] `Scene.astro` / `Layer.astro` (usa `<Picture>` com AVIF/WebP, `aria-hidden`, dimensões reservadas)
+- [x] `motion/provider.ts`: Lenis ↔ gsap.ticker, `gsap.matchMedia` (desktop / mobile / reduce)
+- [x] `motion/registry.ts`: init lazy por IntersectionObserver, `destroy()`
+- [x] `motion/day-cycle.ts`: `--day` 0→1 no `:root`; céu = 6 degradês fixos com crossfade de opacidade
+  (animar as cores com `@property` repintava a tela toda: ~50ms/frame)
+- [x] Efeitos: `parallax`, `rise` (sol), `splitReveal` (títulos)
+- [x] Hero completo (`scenes/hero.scene.ts` + `hero.motion.ts`) com pin 150svh (palco `position: sticky`)
+- [ ] Usuário conferir 60 fps no próprio navegador (DevTools → Performance); headless sem GPU mediu ~46 fps
 
 **Pronto quando:** Hero roda a 60 fps no desktop (DevTools Performance sem long tasks no scroll);
 com `prefers-reduced-motion` não há movimento de parallax; funciona sem nenhuma imagem (placeholders)
@@ -74,6 +77,7 @@ ciclo do dia contínuo, sem "saltos" de cor entre seções.
 **Pronto quando:** `npm test` passa; navegação por teclado completa no simulador.
 
 ## Fase 5 — Polimento e QA
+- [ ] Deploy: reativar `push` no `deploy.yml`, ativar Pages (Settings → Pages → Source: GitHub Actions)
 - [ ] `og-image.jpg`, favicon (sol SVG)
 - [ ] Lighthouse mobile: Performance ≥ 90, Acessibilidade 100, SEO 100
 - [ ] Teste visual Playwright (1440, 1024, 375)

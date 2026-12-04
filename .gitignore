@@ -14,3 +14,7 @@ src/assets/scenes/*/_raw/*
 .vscode/
 .idea/
 *.log
+
+# python (scripts/process-assets.py)
+.venv/
+__pycache__/
