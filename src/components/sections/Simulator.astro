@@ -22,7 +22,7 @@ const message = t.whatsappMessage({
   profile: t.profiles[DEFAULT_PROFILE],
   system: `${kwp(r.systemKwp)} (${r.panels} painéis)`,
 });
-const coin = getLayer('04-simulador', 'coin-sun'); // decoração opcional (ainda a regerar)
+const coin = getLayer('04-simulador', 'coin-sun'); // decoração (some se o PNG faltar)
 ---
 
 <Scene scene={scene} stageClass="stage-fade-bottom">
@@ -115,7 +115,7 @@ const coin = getLayer('04-simulador', 'coin-sun'); // decoração opcional (aind
               fallbackFormat="webp"
               widths={[160, 320]}
               sizes="96px"
-              class="pointer-events-none absolute -top-6 right-6 size-24"
+              class="pointer-events-none absolute top-5 right-5 size-16 sm:size-20"
               aria-hidden="true"
             />
           )

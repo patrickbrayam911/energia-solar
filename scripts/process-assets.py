@@ -50,10 +50,13 @@ class Job:
     tol: int = 3  # flood: diferença máxima entre pixels vizinhos
     split: str | None = None  # 'left' | 'right': metade da imagem (moitas do primeiro plano)
     main_only: bool = False  # descarta pedaços soltos (ex.: sol desenhado no céu de uma paisagem)
+    # Depois do flood: apaga pixels claros nesse intervalo de matiz (OpenCV, 0–180) em qualquer lugar —
+    # pega o céu preso entre objetos (ex.: triângulos sob os painéis). (matiz_min, matiz_max, brilho_min)
+    key_hue: tuple[int, int, int] | None = None
 
 
-# Camadas ✅/⚠️ do docs/prompts/CHECKLIST.md. As 🔁 (inverter, grid, hills-morning, coin-sun)
-# entram aqui quando forem regeradas.
+# Camadas ✅/⚠️ do docs/prompts/CHECKLIST.md. Fontes com sufixo "1" = 3ª rodada (REGERAR.md, 04/12/2026);
+# as versões antigas ficam guardadas ao lado.
 # Conferidas (04/12/2026): todas as camadas abaixo saem limpas. Cards de 05-para-quem mantêm o fundo.
 MANIFEST: list[Job] = [
     Job("01-hero", "clouds", "hero/clouds"),
@@ -64,20 +67,23 @@ MANIFEST: list[Job] = [
     Job("01-hero", "foreground-right", "hero/foreground", seeds="top", split="right"),
     Job("02-como-funciona", "panel", "como-funciona/panel"),
     Job("02-como-funciona", "home-interior", "como-funciona/home-interior"),
+    Job("02-como-funciona", "inverter", "como-funciona/inverter1", method="rembg"),
+    Job("02-como-funciona", "grid", "como-funciona/grid1", method="rembg"),
+    Job("02-como-funciona", "hills-morning", "como-funciona/hills-morning1", seeds="top"),
     Job("03-beneficios", "clouds-noon", "beneficios/clouds-noon"),
     Job("03-beneficios", "solar-farm-far", "beneficios/solar-farm-far", seeds="top", main_only=True),
-    Job("03-beneficios", "solar-farm-near", "beneficios/solar-farm-near", seeds="top"),
+    Job("03-beneficios", "solar-farm-near", "beneficios/solar-farm-near1", seeds="top", key_hue=(16, 32, 185)),
     Job("03-beneficios", "tree-left", "beneficios/tree-left"),
+    Job("04-simulador", "coin-sun", "beneficios/coin-sun1", method="rembg"),
     Job("04-simulador", "city-far", "simulador/city-far", method="sky"),
-    Job("04-simulador", "rooftops", "simulador/rooftops", seeds="top"),
+    Job("04-simulador", "rooftops", "simulador/rooftops1", seeds="top"),
     Job("05-para-quem", "residential", "para-quem/residential", method="keep"),
     Job("05-para-quem", "commercial", "para-quem/commercial", method="keep"),
     Job("05-para-quem", "rural", "para-quem/rural", method="keep"),
     Job("06-cta-por-do-sol", "mountains-dusk", "cta-por-do-sol/mountains-dusk", method="sky"),
     Job("06-cta-por-do-sol", "hills-dusk", "cta-por-do-sol/hills-dusk", seeds="top", main_only=True),
     Job("06-cta-por-do-sol", "house-night", "cta-por-do-sol/house-night", method="rembg"),
-    # foreground-dusk: recorte ruim (capim escuro em fundo escuro) → a cena 06 usa o foreground do hero
-    # escurecido por filtro CSS. Regerar com fundo claro (docs/prompts/REGERAR.md #7) e reativar aqui.
+    Job("06-cta-por-do-sol", "foreground-dusk", "cta-por-do-sol/foreground-dusk1"),
 ]
 
 
@@ -160,6 +166,18 @@ def keep_main_component(img: Image.Image) -> Image.Image:
     return Image.fromarray(rgba, "RGBA")
 
 
+def remove_hue(img: Image.Image, lo: int, hi: int, min_value: int) -> Image.Image:
+    """Apaga o fundo preso (sem contato com a borda) pela cor: matiz entre lo–hi e brilho alto."""
+    rgba = np.array(img)
+    hsv = cv2.cvtColor(rgba[..., :3], cv2.COLOR_RGB2HSV)
+    h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    bg = ((h >= lo) & (h <= hi) & (v >= min_value) & (s >= 60)).astype(np.uint8)
+    bg = cv2.morphologyEx(bg, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))  # ignora pixels soltos
+    keep = cv2.GaussianBlur((1 - bg).astype(np.float32), (5, 5), 0)
+    rgba[..., 3] = (rgba[..., 3] * keep).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
+
+
 def already_transparent(img: Image.Image) -> bool:
     if img.mode != "RGBA":
         return False
@@ -196,6 +214,9 @@ def process(job: Job) -> Path | None:
             img = remove_rembg(img)
         else:
             img = remove_flood(img, job.seeds, job.tol)
+
+    if job.key_hue:
+        img = remove_hue(img, *job.key_hue)
 
     if job.main_only:
         img = keep_main_component(img)

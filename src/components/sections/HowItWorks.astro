@@ -68,9 +68,21 @@ const placeholderIcon = { inverter: Zap, grid: UtilityPole } as const;
     gap: 1rem;
     align-items: center;
   }
-  .step-art {
+  /* Altura fixa: ilustrações em pé (inversor, poste) ou deitadas (painel) ocupam a mesma faixa. */
+  :global(.step-art) {
     width: min(70%, 260px);
+    height: 220px;
     margin-inline: auto;
+  }
+  :global(.step-art) :global(picture),
+  :global(.step-art) :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  :global(.step-art) :global(.ph) {
+    height: 100%;
   }
   .steps-line {
     display: none;
@@ -105,8 +117,9 @@ const placeholderIcon = { inverter: Zap, grid: UtilityPole } as const;
       padding-inline: max(6vw, calc((100vw - 72rem) / 2));
       padding-bottom: 8svh;
     }
-    .step-art {
+    :global(.step-art) {
       width: min(100%, 380px);
+      height: min(48svh, 400px);
       justify-self: end;
     }
     .step-text {

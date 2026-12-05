@@ -135,12 +135,12 @@ No glow, no fireflies, no sky. No text, no logos. Not a photograph.
 ---
 
 ## Checklist desta rodada
-- [ ] 1. `inverter`
-- [ ] 2. `grid`
-- [ ] 3. `hills-morning` (ou derivar no código)
-- [ ] 4. `coin-sun`
-- [ ] 5. `rooftops` (opcional)
-- [ ] 6. `solar-farm-near` (opcional)
-- [ ] 7. `foreground-dusk` (opcional ou derivar no código)
+- [*] 1. `inverter`
+- [*] 2. `grid`
+- [*] 3. `hills-morning` (ou derivar no código)
+- [*] 4. `coin-sun`
+- [*] 5. `rooftops` (opcional)
+- [*] 6. `solar-farm-near` (opcional)
+- [*] 7. `foreground-dusk` (opcional ou derivar no código)
 
-Quando terminar, me avise que eu reviso e atualizo o `CHECKLIST.md`.
+**Rodada concluída e processada em 04/12/2026** (ver `CHECKLIST.md`).

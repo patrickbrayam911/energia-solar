@@ -88,6 +88,7 @@ export const finalCta: SceneConfig = {
       mobile: false,
       sizes: '22vw',
       fallback: { folder: '01-hero', image: 'foreground-right', ...darkGrass },
+      flipX: true, // mesma moita da esquerda (imagem própria), espelhada
       class: '-right-[1%] -bottom-[6%] w-[22vw]',
     },
   ],

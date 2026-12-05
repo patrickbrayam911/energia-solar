@@ -12,8 +12,8 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 - **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.
   O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
 - Fase 3 pronta: Header, Como funciona (trilho horizontal), Benefícios, Para quem, CTA final + FAQ.
-  Camadas sem PNG próprio: `inverter`, `grid` (placeholder com ícone), `hills-morning` e `foreground-dusk`
-  (emprestadas do hero com filtro) — trocam sozinhas quando o PNG existir. Overlay dev lista quais são.
+  **3ª rodada de imagens processada (04/12/2026): 25/25 camadas com PNG próprio.** Fontes novas têm sufixo `1`
+  (`docs/prompts/<cena>/<nome>1.jpg`); o MANIFEST do `process-assets.py` aponta para elas.
 - **Dev server:** depois de instalar pacote novo, reiniciar com `npm run dev -- --force` (senão: 504 "Outdated
   Optimize Dep" e o JS não roda). No dev as imagens demoram a aparecer (AVIF gerado na hora); no build não.
 - Fase 2 pronta: motor (Lenis + GSAP/ScrollTrigger/SplitText), `Scene`/`Layer`, placeholders + overlay dev,

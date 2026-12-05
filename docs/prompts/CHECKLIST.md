@@ -29,25 +29,25 @@ Nenhuma imagem desta cena mudou na 2ª rodada.
 | Camada | Status | Origem / observação |
 |---|---|---|
 | `panel.png` | ✅ Aproveitar ⭐ | `como-funciona/panel.jpg` — fundo branco; recortar |
-| `inverter.png` | 🔁 Regerar (ou editar) | tem o texto "SOLAR INVERTER" e estilo foto de produto — regerar ou apagar o texto com inpaint |
+| `inverter.png` | ✅ 3ª rodada | `como-funciona/inverter1.jpg` — sem texto; recorte com rembg |
 | `home-interior.png` | ✅ Aproveitar | `como-funciona/home-interior.jpg` — recortar o retângulo arredondado |
-| `grid.png` | 🔁 Regerar | foto realista com céu; regerar **isolado em fundo liso**, no estilo 3D suave |
-| `hills-morning.png` | 🔁 Regerar (ou derivar) | foto realista. Alternativa: **derivar de `hero/hills.jpg`** com filtro de cor no código |
+| `grid.png` | ✅ 3ª rodada | `como-funciona/grid1.jpg` — postes em base de grama; recorte com rembg |
+| `hills-morning.png` | ✅ 3ª rodada | `como-funciona/hills-morning1.jpg` — mesmo estilo das colinas do hero |
 
 ## 03-beneficios → `src/assets/scenes/03-beneficios/`
 | Camada | Status | Origem / observação |
 |---|---|---|
 | `clouds-noon.png` | ✅ Aproveitar | `beneficios/clouds-noon.jpg` — nuvens brancas de massinha em fundo laranja liso |
 | `solar-farm-far.png` | ⚠️ Aproveitar | `beneficios/solar-farm-far.jpg` — tem um **sol desenhado** no céu (o sol é CSS): sai junto com o céu no recorte. Estilo um pouco mais "flat" |
-| `solar-farm-near.png` | ⚠️ Aproveitar | `beneficios/solar-farm-near.jpg` — fileira de painéis na grama; estilo mais **realista** que o resto. Remover o céu |
+| `solar-farm-near.png` | ✅ 3ª rodada | `beneficios/solar-farm-near1.jpg` — estilo 3D suave; céu preso sob os painéis removido por cor (`key_hue`) |
 | `tree-left.png` | ✅ Aproveitar ⭐ | `beneficios/tree-left.jpg` — árvore de massinha em fundo laranja liso |
 
 ## 04-simulador → `src/assets/scenes/04-simulador/`
 | Camada | Status | Origem / observação |
 |---|---|---|
 | `city-far.png` | ✅ Aproveitar | `simulador/city-far.jpg` — silhuetas de prédios na faixa inferior, encosta nas bordas; remover o céu |
-| `rooftops.png` | ⚠️ Aproveitar | `simulador/rooftops.jpg` — telhados com painéis; estilo **foto tilt-shift** (desfoque nas bordas), diferente do 3D suave. Remover o céu |
-| `coin-sun.png` | 🔁 Regerar (ou editar) | `simulador/coin-sun.jpg` — a moeda tem um **"B" que lembra Bitcoin**; trocar por um sol ou "R$" (inpaint). O brilho e o reflexo atrapalham o recorte: o halo pode ser CSS |
+| `rooftops.png` | ✅ 3ª rodada | `simulador/rooftops1.jpg` — nítido, sem tilt-shift |
+| `coin-sun.png` | ✅ 3ª rodada | `beneficios/coin-sun1.jpg` — sol no lugar do "B"; recorte com rembg |
 
 ## 05-para-quem → `src/assets/scenes/05-para-quem/`
 São ilustrações de card: o fundo pode ser mantido dentro do card ou removido.
@@ -65,10 +65,9 @@ São ilustrações de card: o fundo pode ser mantido dentro do card ou removido.
 | `mountains-dusk.png` | ✅ Aproveitar | `cta-por-do-sol/mountains-dusk.jpg` — camadas azuladas; remover o céu. **Descartar `mountains-dusk1.jpg`** (tem sol e nuvens) |
 | `hills-dusk.png` | ✅ Aproveitar | `cta-por-do-sol/hills-dusk.jpg` — colinas com luz dourada; remover o céu |
 | `house-night.png` | ✅ Aproveitar ⭐ | `cta-por-do-sol/house-night.jpg` — janelas acesas. As janelas da frente diferem um pouco da `house.jpg` do hero |
-| `foreground-dusk.png` | ⚠️ Aproveitar (ou derivar) | `cta-por-do-sol/foreground-dusk.jpg` — capim escuro em fundo escuro com brilho laranja e vaga-lumes: **recorte difícil**. Plano B: derivar de `foreground-*` escurecido no código (os vaga-lumes podem ser CSS) |
+| `foreground-dusk.png` | ✅ 3ª rodada | `cta-por-do-sol/foreground-dusk1.jpg` — capim noturno em fundo claro; a moita da direita é a mesma espelhada |
 
-**Resumo:** 16 ✅ · 4 ⚠️ · 4 🔁 (`inverter`, `grid`, `hills-morning`, `coin-sun`) — duas delas
-(`hills-morning`, `inverter`) têm saída sem regerar (filtro / inpaint).
+**Resumo (3ª rodada, 04/12/2026):** 23 ✅ · 1 ⚠️ (`solar-farm-far`, sol desenhado removido no recorte). Fontes novas com sufixo `1`; as antigas ficam guardadas.
 
 ## Pipeline de recorte (para os ✅ e ⚠️)
 
