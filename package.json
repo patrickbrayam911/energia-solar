@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "assets:check": "node scripts/assets-check.mjs",
-    "assets:process": ".venv/bin/python scripts/process-assets.py"
+    "assets:process": ".venv/bin/python scripts/process-assets.py",
+    "test:visual": "node scripts/visual-check.mjs",
+    "og-image": "node scripts/og-image.mjs"
   },
   "engines": {
     "node": ">=20.3.0"

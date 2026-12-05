@@ -4,6 +4,10 @@
 @import './tokens.css';
 @import './scene.css';
 
+/* Telas baixas (notebook com barra do navegador, celular deitado): conteúdo do Hero mais compacto. */
+@custom-variant short (@media (max-height: 820px));
+@custom-variant tiny (@media (max-height: 480px));
+
 @layer base {
   html {
     background: var(--night);

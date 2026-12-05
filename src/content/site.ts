@@ -71,6 +71,7 @@ export const site = {
     description:
       'Gere sua própria energia limpa e reduza sua conta de luz em até 95%. Simule sua economia em segundos.',
     ogImage: 'og-image.jpg',
+    ogImageAlt: 'Casa com painéis solares em colinas ao amanhecer, com o título “Energia do sol, economia para você.”',
     themeColor: '#0B1A33',
     lang: 'pt-BR',
     locale: 'pt_BR',

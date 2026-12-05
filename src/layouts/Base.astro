@@ -6,6 +6,7 @@ import MissingAssets from '../components/dev/MissingAssets.astro';
 
 const { meta } = site;
 const canonical = new URL(url(), Astro.site).href;
+const ogImage = new URL(url(meta.ogImage), Astro.site).href; // redes sociais exigem URL absoluta
 ---
 
 <!doctype html>
@@ -18,6 +19,7 @@ const canonical = new URL(url(), Astro.site).href;
     <meta name="theme-color" content={meta.themeColor} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={meta.locale} />
@@ -25,8 +27,12 @@ const canonical = new URL(url(), Astro.site).href;
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
-    <!-- og:image entra na Fase 6, junto com public/og-image.jpg -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Antes da pintura: marca que o JS vai animar a entrada (evita "piscar" o texto). -->
     <script is:inline>

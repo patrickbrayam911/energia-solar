@@ -18,3 +18,6 @@ src/assets/scenes/*/_raw/*
 # python (scripts/process-assets.py)
 .venv/
 __pycache__/
+
+# testes visuais (npm run test:visual)
+test-results/

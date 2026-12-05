@@ -6,7 +6,11 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fases 1–4 concluídas (04/12/2026). Próxima: **Fase 5 — Polimento e QA** (inclui o deploy).
+**Fase atual:** Fases 1–5 concluídas, exceto o deploy (04/12/2026). Falta só **ativar o GitHub Pages**
+(reativar `push` no `deploy.yml` + Settings → Pages → Source: GitHub Actions), com o OK do usuário.
+- Fase 5: og-image + apple-touch-icon (`npm run og-image`), Hero compacto em telas baixas (`short:`/`tiny:`),
+  `npm run test:visual` (1440/1024/375; prints em `test-results/`, ignorado), README com prints em `docs/screenshots/`.
+  Lighthouse mobile 96/96/100/100, desktop 100/95/100/100 (a11y: só falsos positivos de contraste, ver ARCHITECTURE).
 - Fase 4 pronta: simulador (`simulate.ts` puro + `format.ts` + `bill-scale.ts`, UI em `lib/simulator-ui.ts`),
   11 testes Vitest; teclado conferido (Tab, setas nos grupos, Home/End no slider).
 - **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.

@@ -68,7 +68,7 @@ export const hero: SceneConfig = {
       depth: 0.5,
       mobile: false,
       sizes: '24vw',
-      class: '-left-[1%] -bottom-[6%] w-[24vw]',
+      class: '-left-[1%] -bottom-[6%] w-[24vw] short:-bottom-[12%] short:w-[18vw]',
     },
     {
       kind: 'image',
@@ -79,7 +79,7 @@ export const hero: SceneConfig = {
       depth: 0.5,
       mobile: false,
       sizes: '24vw',
-      class: '-right-[1%] -bottom-[6%] w-[24vw]',
+      class: '-right-[1%] -bottom-[6%] w-[24vw] short:-bottom-[12%] short:w-[18vw]',
     },
   ],
 };

@@ -9,21 +9,21 @@ const { hero } = site;
 
 <Scene scene={scene} priority>
   <div
-    class="mx-auto flex h-full max-w-7xl flex-col justify-start px-6 pt-[14svh] text-sand lg:justify-center lg:pt-0"
+    class="mx-auto flex h-full max-w-7xl flex-col justify-start px-6 pt-[14svh] text-sand tiny:pt-16 lg:justify-center lg:pt-0"
     data-hero-text
   >
-    <div class="max-w-xl lg:-mt-[10svh]">
+    <div class="max-w-xl lg:-mt-[10svh] lg:short:mt-10">
       <p class="text-xs font-semibold tracking-widest text-sun uppercase sm:text-sm" data-reveal="item">
         {hero.eyebrow}
       </p>
       <h1
-        class="mt-4 text-4xl leading-[1.05] font-bold drop-shadow-[0_2px_12px_rgb(11_26_51/0.35)] sm:text-6xl"
+        class="mt-4 text-4xl leading-[1.05] font-bold drop-shadow-[0_2px_12px_rgb(11_26_51/0.35)] sm:text-6xl short:mt-3 sm:short:text-5xl"
         data-reveal="title"
       >
         {hero.title}
       </h1>
-      <p class="mt-6 max-w-lg text-base text-sand/90 sm:text-lg" data-reveal="item">{hero.subtitle}</p>
-      <div class="mt-8 flex flex-wrap gap-3" data-reveal="item">
+      <p class="mt-6 max-w-lg text-base text-sand/90 sm:text-lg short:mt-4" data-reveal="item">{hero.subtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-3 short:mt-5" data-reveal="item">
         <a
           class="pointer-events-auto rounded-full bg-sun px-6 py-3 font-semibold text-ink transition-colors hover:bg-sun-warm"
           href={url(hero.primaryCta.href)}
@@ -37,14 +37,14 @@ const { hero } = site;
           {hero.secondaryCta.label}
         </a>
       </div>
-      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-1 text-sm text-sand/85" data-reveal="item">
+      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-1 text-sm text-sand/85 short:mt-5 tiny:hidden" data-reveal="item">
         {hero.socialProof.map((item) => <li>{item}</li>)}
       </ul>
     </div>
   </div>
 
   <p
-    class="absolute inset-x-0 bottom-6 text-center text-sm font-medium text-sand/90 drop-shadow"
+    class="absolute inset-x-0 bottom-6 text-center text-sm font-medium text-sand/90 drop-shadow tiny:hidden"
     data-scroll-hint
   >
     {hero.scrollHint} ↓

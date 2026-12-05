@@ -129,6 +129,14 @@ Decisões de implementação (Fase 3):
 - **Estrelas** em tiles SVG (data URI): os degradês radiais em tela cheia custavam ~200 ms por frame.
 - Ilustrações dentro do conteúdo (passos, cards) usam `SceneImage.astro` (mesmo loader, mesmo placeholder).
 
+Decisões de implementação (Fase 5):
+- Variantes de altura no Tailwind (`global.css`): `short:` (≤ 820px) e `tiny:` (≤ 480px) compactam o Hero em
+  notebooks e celular deitado.
+- Classe passada a outro componente (ex.: `class="step-art"` no `SceneImage`) não recebe o escopo do Astro:
+  estilizar com `:global(.step-art)`.
+- Lighthouse acusa contraste nos títulos escuros sobre o céu (o céu é fixo e fica fora da árvore do texto,
+  então ele compara com o fundo do `<html>`). Falso positivo: contraste real medido em pixels, 8,3–10,9:1.
+
 ---
 
 ## 5. Estrutura de pastas

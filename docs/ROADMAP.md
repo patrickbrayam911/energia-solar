@@ -81,9 +81,9 @@ ciclo do dia contínuo, sem "saltos" de cor entre seções.
 
 ## Fase 5 — Polimento e QA
 - [ ] Deploy: reativar `push` no `deploy.yml`, ativar Pages (Settings → Pages → Source: GitHub Actions)
-- [ ] `og-image.jpg`, favicon (sol SVG)
-- [ ] Lighthouse mobile: Performance ≥ 90, Acessibilidade 100, SEO 100
-- [ ] Teste visual Playwright (1440, 1024, 375)
-- [ ] README.md do repositório (para o portfólio: GIF/print, stack, decisões)
+- [x] `og-image.jpg` (print do Hero, `npm run og-image`), favicon (sol SVG) + `apple-touch-icon.png`
+- [x] Lighthouse mobile: Performance 96, SEO 100, Boas práticas 100 · Acessibilidade 96 (só falsos positivos de contraste — céu fixo; contraste real medido 8,3–10,9:1)
+- [x] Teste visual Playwright (1440, 1024, 375) — `npm run test:visual`
+- [x] README.md do repositório (prints, stack, decisões, números)
 
 **Pronto quando:** metas do ARCHITECTURE §8 atingidas e site publicado.
