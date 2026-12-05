@@ -34,7 +34,7 @@ As imagens estão sendo geradas em paralelo. O código precisa funcionar com qua
 - [x] `Base.astro` (meta/SEO do CONTENT.md, `lang="pt-BR"`), `index.astro` com as 6 `<section>` vazias + âncoras
 - [x] `src/content/site.ts` com todo o texto do CONTENT.md
 - [x] `.github/workflows/deploy.yml` (withastro/action)
-- [ ] ~~Pages configurado e site no ar~~ → **adiado para a Fase 6** (usuário quer o site completo antes do deploy)
+- [x] Pages configurado e site no ar — feito no fim, com o site completo (05/12/2026)
 - [x] Vitest instalado
 
 **Pronto quando:** `npm run build` passa; site publicado em `https://patrickbrayam911.github.io/energia-solar/`
@@ -53,6 +53,7 @@ mostrando as 6 seções com texto; links de âncora funcionam com o `base`.
 - [x] Efeitos: `parallax`, `rise` (sol), `splitReveal` (títulos)
 - [x] Hero completo (`scenes/hero.scene.ts` + `hero.motion.ts`) com pin 150svh (palco `position: sticky`)
 - [ ] Usuário conferir 60 fps no próprio navegador (DevTools → Performance); headless sem GPU mediu ~46 fps
+  _(único item em aberto; Lighthouse desktop: TBT 0 ms)_
 
 **Pronto quando:** Hero roda a 60 fps no desktop (DevTools Performance sem long tasks no scroll);
 com `prefers-reduced-motion` não há movimento de parallax; funciona sem nenhuma imagem (placeholders)
@@ -65,7 +66,7 @@ e com as imagens reais; CLS = 0.
 - [x] CTA final: pôr do sol, estrelas (tiles SVG), janelas da casa acendem, FAQ `<details>`, rodapé
 - [x] Header fixo translúcido + menu mobile acessível (`<dialog>`, trava a rolagem) + link "pular para o conteúdo"
 - [x] Recorte das camadas das cenas 2, 3, 5, 6 (métodos por imagem no MANIFEST)
-- [ ] Trocar as camadas emprestadas/placeholder quando as imagens da 3ª rodada chegarem (`docs/prompts/REGERAR.md`)
+- [x] Trocar as camadas emprestadas/placeholder pelas imagens da 3ª rodada (25/25 camadas com PNG próprio)
 
 **Pronto quando:** página completa navegável do topo ao rodapé em desktop e mobile (375px);
 ciclo do dia contínuo, sem "saltos" de cor entre seções.

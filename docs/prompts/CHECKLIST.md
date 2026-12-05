@@ -1,7 +1,7 @@
 # Checklist de assets
 
 Direção de arte: **render 3D suave** (ver `README.md`). Céus e sóis são **CSS** — não gerar.
-**Total a ter: 24 camadas** (contando `foreground-left`/`right` como uma). Status em 04/12/2026 (2ª rodada revisada):
+**Total a ter: 24 camadas** (contando `foreground-left`/`right` como uma). Status final em 05/12/2026 (3ª rodada processada — **todas as camadas no site**):
 
 - ✅ **Aproveitar** — serve; só precisa de recorte/ajuste (feito por script, ver abaixo)
 - ⚠️ **Aproveitar com ressalva** — dá para usar, mas tem um problema anotado (estilo, recorte difícil etc.)
@@ -71,13 +71,13 @@ São ilustrações de card: o fundo pode ser mantido dentro do card ou removido.
 
 ## Pipeline de recorte (para os ✅ e ⚠️)
 
-Feito pelo agente na Fase 2 com script (`scripts/process-assets.py`, `rembg` + Pillow):
+Feito pelo agente com script (`scripts/process-assets.py`: flood fill / chave de céu / `key_hue` com OpenCV, ou `rembg`; método por imagem no MANIFEST):
 JPG da pasta `docs/prompts/<cena>/` → remove fundo → corta margens → upscale se < 1500px →
 PNG em `src/assets/scenes/<cena>/<nome>.png`. Os originais continuam em `docs/prompts/`.
 
 ## Controle de qualidade (por imagem)
-- [ ] Sem texto, marca d'água ou logo gerado pela IA
-- [ ] Bordas limpas após remover o fundo (sem halo)
-- [ ] Paisagens encostam nas bordas esquerda e direita
-- [ ] Estilo e luz coerentes com `hero/house.jpg` e `como-funciona/panel.jpg`
-- [ ] Proporção certa (configurada no gerador, não só no texto)
+- [x] Sem texto, marca d'água ou logo gerado pela IA
+- [x] Bordas limpas após remover o fundo (sem halo)
+- [x] Paisagens encostam nas bordas esquerda e direita
+- [x] Estilo e luz coerentes com `hero/house.jpg` e `como-funciona/panel.jpg`
+- [x] Proporção certa (configurada no gerador, não só no texto)

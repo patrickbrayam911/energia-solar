@@ -6,39 +6,35 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** todas as fases concluídas (04/12/2026). Site no GitHub Pages: https://patrickbrayam911.github.io/energia-solar/
-  Deploy automático a cada push na `main` (`deploy.yml`: testes → build → Pages).
-- Fase 5: og-image + apple-touch-icon (`npm run og-image`), Hero compacto em telas baixas (`short:`/`tiny:`),
-  `npm run test:visual` (1440/1024/375; prints em `test-results/`, ignorado), README com prints em `docs/screenshots/`.
-  Lighthouse mobile 96/96/100/100, desktop 100/95/100/100 (a11y: só falsos positivos de contraste, ver ARCHITECTURE).
-- Fase 4 pronta: simulador (`simulate.ts` puro + `format.ts` + `bill-scale.ts`, UI em `lib/simulator-ui.ts`),
-  11 testes Vitest; teclado conferido (Tab, setas nos grupos, Home/End no slider).
-- O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
-- Fase 3 pronta: Header, Como funciona (trilho horizontal), Benefícios, Para quem, CTA final + FAQ.
-  **3ª rodada de imagens processada (04/12/2026): 25/25 camadas com PNG próprio.** Fontes novas têm sufixo `1`
-  (`docs/prompts/<cena>/<nome>1.jpg`); o MANIFEST do `process-assets.py` aponta para elas.
-- **Dev server:** `optimizeDeps.include` (astro.config) pré-compila gsap/lenis; se ainda assim aparecer 504 "Outdated
-  Optimize Dep" e o JS não roda). No dev as imagens demoram a aparecer (AVIF gerado na hora); no build não.
-- Fase 2 pronta: motor (Lenis + GSAP/ScrollTrigger/SplitText), `Scene`/`Layer`, placeholders + overlay dev,
-  `assets:check`, ciclo do dia (céu com crossfade), Hero completo. Decisões de implementação em ARCHITECTURE §4.
-- Recorte: `npm run assets:process [-- 01-hero/house]` (venv `.venv/` com rembg, OpenCV, Pillow). Hero OK;
-  as outras cenas precisam de ajuste por imagem na Fase 3 (lista no comentário do MANIFEST do script).
-- Conferência visual: `node scripts/screenshot.mjs <prefixo> 1440 900 no-preference 0 0.5 …` (dev server rodando).
-- `package.json` tem `overrides.vite: ^6` (Astro 5 usa Vite 6; Tailwind/Vitest puxavam Vite 7 e quebravam o `astro check`).
-- `npm run build` roda `astro check` antes do build.
-- **2ª rodada de imagens (04/12/2026)**: todas as 6 cenas têm JPGs 1024×1024 em `docs/prompts/<cena>/`
-  (pastas: `hero`, `como-funciona`, `beneficios`, `simulador`, `para-quem`, `cta-por-do-sol`), junto com
-  o `.md` de prompts de cada cena. Revisão em `docs/prompts/CHECKLIST.md`: 16 ✅ · 4 ⚠️ · 4 🔁
-  (a regerar: `inverter` — tem texto, `grid`, `hills-morning`, `coin-sun` — "B" de Bitcoin).
-  Prompts prontos da 3ª rodada em `docs/prompts/REGERAR.md` — usuário está gerando.
-- **Recorte é tarefa do agente** (Fase 2): `scripts/process-assets.py` com `rembg` + Pillow, de
-  `docs/prompts/<cena>/*.jpg` → `src/assets/scenes/<cena>/<nome>.png`. Não apagar os JPGs originais.
-- **Repositório: `https://github.com/patrickbrayam911/energia-solar`** (remote `origin`). O nome do repo define o `base` (`/energia-solar`); a pasta local continua `site-paralax`.
-- **Usuário do GitHub: `patrickbrayam911`** (com **m**; confirmado em 04/12/2026) → site em
-  `https://patrickbrayam911.github.io/energia-solar/`.
-- **Crédito no rodapé: Patrick Borges** (confirmado em 04/12/2026).
+**✅ Projeto concluído (05/12/2026).** Todas as fases do `docs/ROADMAP.md` feitas; site publicado.
+- **Site:** https://patrickbrayam911.github.io/energia-solar/ · **Repo:** https://github.com/patrickbrayam911/energia-solar
+  (remote `origin`; o nome do repo define o `base` `/energia-solar`; a pasta local continua `site-paralax`).
+- **Deploy automático a cada push na `main`** (`deploy.yml`: testes → build → Pages). Antes de dar push em mudança
+  visual, mostrar ao usuário no localhost (`npm run dev` → http://localhost:4321/energia-solar/).
+- **Único item em aberto:** o usuário conferir 60 fps no próprio navegador (headless sem GPU mediu ~46 fps).
+- **Qualidade:** Lighthouse mobile 96/96/100/100, desktop 100/95/100/100 (perf/a11y/práticas/SEO). A11y < 100 só por
+  falso positivo de contraste (céu fixo fora da árvore do texto; contraste real 8,3–10,9:1 — ver ARCHITECTURE §4).
+  11 testes Vitest (simulador) · `npm run test:visual` passa em 1440/1024/375 (local e no site publicado).
+- **Imagens:** 25/25 camadas com PNG próprio. Fontes em `docs/prompts/<cena>/` (3ª rodada com sufixo `1`; as antigas
+  ficam guardadas). Recorte: `npm run assets:process [-- <pasta>/<camada>]` (venv `.venv/`: rembg, OpenCV, Pillow);
+  método por imagem no MANIFEST do `scripts/process-assets.py`. Não apagar os JPGs originais.
+- **README do portfólio:** GIF da rolagem (`node scripts/record-gif.mjs`, precisa de ffmpeg; grava do site publicado),
+  prints em `docs/screenshots/`, og-image em `public/` (`npm run og-image`, com o preview rodando).
+- **Usuário do GitHub: `patrickbrayam911`** (com **m**). **Crédito no rodapé: Patrick Borges.**
+- O `gh` CLI não está instalado: configurações do repositório (Pages etc.) o usuário faz no navegador.
 
-_Ao fim de cada sessão: atualize esta seção e os checkboxes de `docs/ROADMAP.md`._
+### Armadilhas conhecidas
+- **Dev server:** `optimizeDeps.include` (astro.config) pré-compila gsap/lenis. Se aparecer 504 "Outdated Optimize Dep"
+  (o JS para: trilho dos passos parado, céu preso no amanhecer), reiniciar com `npm run dev -- --force`.
+  No dev as imagens demoram a aparecer (AVIF gerado na hora); no build não.
+- Classe passada a outro componente (ex.: `class="step-art"` no `SceneImage`) não recebe o escopo do Astro:
+  estilizar com `:global(...)`.
+- Variantes de altura do Tailwind: `short:` (≤ 820px) e `tiny:` (≤ 480px), em `global.css`.
+- `package.json` tem `overrides.vite: ^6` (Astro 5 usa Vite 6; Tailwind/Vitest puxavam Vite 7 e quebravam o `astro check`).
+- `npm run build` roda `astro check` antes do build. Scripts de Playwright precisam ficar em `scripts/`
+  (o `playwright-core` é resolvido a partir do projeto).
+
+_Se o projeto voltar a mudar: atualize esta seção e os checkboxes de `docs/ROADMAP.md`._
 
 ## Documentos (leia nesta ordem antes de implementar)
 
@@ -68,7 +64,7 @@ _Ao fim de cada sessão: atualize esta seção e os checkboxes de `docs/ROADMAP.
 - Camadas decorativas com `aria-hidden="true"`; conteúdo sempre em `depth: 0`.
 - Ao concluir uma fase, verificar os critérios "Pronto quando" do ROADMAP antes de marcá-la.
 
-## Comandos (a partir da Fase 1)
+## Comandos
 
 ```
 npm run dev            # desenvolvimento
@@ -76,4 +72,6 @@ npm run build          # build estático (dist/)
 npm run preview        # testar o build com o base path
 npm test               # Vitest (simulador)
 npm run assets:check   # lista camadas faltando
+npm run test:visual    # prints 1440/1024/375 + checagens (com o preview rodando; URL=... para outro endereço)
+node scripts/record-gif.mjs  # regrava o GIF do README
 ```
