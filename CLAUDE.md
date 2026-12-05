@@ -6,15 +6,14 @@ Conceito: o scroll é **"um dia de sol"** — amanhecer no Hero até a noite no 
 
 ## 📍 Status — onde paramos
 
-**Fase atual:** Fases 1–5 concluídas, exceto o deploy (04/12/2026). Falta só **ativar o GitHub Pages**
-(reativar `push` no `deploy.yml` + Settings → Pages → Source: GitHub Actions), com o OK do usuário.
+**Fase atual:** todas as fases concluídas (04/12/2026). Site no GitHub Pages: https://patrickbrayam911.github.io/energia-solar/
+  Deploy automático a cada push na `main` (`deploy.yml`: testes → build → Pages).
 - Fase 5: og-image + apple-touch-icon (`npm run og-image`), Hero compacto em telas baixas (`short:`/`tiny:`),
   `npm run test:visual` (1440/1024/375; prints em `test-results/`, ignorado), README com prints em `docs/screenshots/`.
   Lighthouse mobile 96/96/100/100, desktop 100/95/100/100 (a11y: só falsos positivos de contraste, ver ARCHITECTURE).
 - Fase 4 pronta: simulador (`simulate.ts` puro + `format.ts` + `bill-scale.ts`, UI em `lib/simulator-ui.ts`),
   11 testes Vitest; teclado conferido (Tab, setas nos grupos, Home/End no slider).
-- **Deploy adiado para o fim** (decisão do usuário): `deploy.yml` só com `workflow_dispatch`; Pages ainda não ativado.
-  O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
+- O usuário confere tudo em `npm run dev` → http://localhost:4321/energia-solar/ antes de cada passo.
 - Fase 3 pronta: Header, Como funciona (trilho horizontal), Benefícios, Para quem, CTA final + FAQ.
   **3ª rodada de imagens processada (04/12/2026): 25/25 camadas com PNG próprio.** Fontes novas têm sufixo `1`
   (`docs/prompts/<cena>/<nome>1.jpg`); o MANIFEST do `process-assets.py` aponta para elas.

@@ -80,7 +80,7 @@ ciclo do dia contínuo, sem "saltos" de cor entre seções.
 **Pronto quando:** `npm test` passa; navegação por teclado completa no simulador.
 
 ## Fase 5 — Polimento e QA
-- [ ] Deploy: reativar `push` no `deploy.yml`, ativar Pages (Settings → Pages → Source: GitHub Actions)
+- [x] Deploy: reativar `push` no `deploy.yml`, ativar Pages (Settings → Pages → Source: GitHub Actions)
 - [x] `og-image.jpg` (print do Hero, `npm run og-image`), favicon (sol SVG) + `apple-touch-icon.png`
 - [x] Lighthouse mobile: Performance 96, SEO 100, Boas práticas 100 · Acessibilidade 96 (só falsos positivos de contraste — céu fixo; contraste real medido 8,3–10,9:1)
 - [x] Teste visual Playwright (1440, 1024, 375) — `npm run test:visual`
