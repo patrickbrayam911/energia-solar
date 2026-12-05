@@ -1,6 +1,6 @@
 # Lumen Solar — landing page com parallax em camadas
 
-![Hero da Lumen Solar: casa com painéis solares em colinas ao amanhecer](public/og-image.jpg)
+![Rolagem da página: do amanhecer no Hero até a noite no CTA final, com as camadas em parallax](docs/screenshots/scroll.gif)
 
 Landing page de energia solar para uma marca **fictícia**, feita como projeto de portfólio.
 O conceito: **rolar a página é viver um dia de sol**. O céu começa no amanhecer do Hero, passa pela
@@ -61,6 +61,7 @@ npm test               # testes do simulador
 npm run build          # astro check + build estático em dist/
 npm run preview        # serve o build
 npm run test:visual    # com o preview rodando: prints em 1440, 1024 e 375 px + verificações
+node scripts/record-gif.mjs  # regrava o GIF do README (precisa de ffmpeg)
 ```
 
 ## Estrutura
